@@ -1,0 +1,14 @@
+{
+  "network": "testnet",
+  "ownerAccountId": "0.0.11727964",
+  "timestamp": "2026-12-05T08:13:21.083Z",
+  "agentAccountId": "0.0.11742217",
+  "agentCreateTxId": "0.0.11727964@1796458393.416058488",
+  "agentInitialHbar": 50,
+  "hcsTopicId": "0.0.11742218",
+  "hcsTopicCreateTxId": "0.0.11727964@1796458396.644534038",
+  "hcsBootstrapSequence": "1",
+  "hcsBootstrapTxId": "0.0.11727964@1796458396.548565193",
+  "hashscanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11742218",
+  "hashscanAgentUrl": "https://hashscan.io/testnet/account/0.0.11742217"
+}

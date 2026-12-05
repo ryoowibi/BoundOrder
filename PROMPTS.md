@@ -3,27 +3,27 @@
 In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file documents how AI tools were directed alongside human review, testnet execution, debugging, and final verification.
 
 ## Workflow & Human Involvement
-- **Builder (Human):** Owns architecture decisions, wallet/faucet setup, testnet transactions, code diff review, debugging, live deployment verification, and human-voiced demo recording.
-- **AI Assistance:** Used for spec-driven scaffolding, typed adapters, and iterative debugging under explicit milestone prompts below.
+- **Builder (Human):** Owns architecture decisions, wallet/faucet setup, GitHub repository publishing, code diff review, testnet execution approval, debugging, live deployment verification, and human-voiced demo recording.
+- **AI Assistance:** Used for spec-driven scaffolding, typed contract/SDK adapters, and iterative verification under explicit milestone prompts below.
 
 ## Milestone Log
 
-### Milestone 1 — Scaffold, Spec & Config Validation
-- **Goal:** Initialize fresh Next.js App Router TypeScript project with strict Zod schemas for orders/decisions, server-side environment validation (no secrets leaked to `NEXT_PUBLIC_*`), health check route, and `.env.example`.
-- **Files created:** `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `.gitignore`, `.env.example`, `SPEC.md`, `PROMPTS.md`, `README.md`, `src/config/env.ts`, `src/orders/schema.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/app/api/health/route.ts`, `scripts/check-env.ts`.
-- **Verification:** `npm run typecheck`, `npm run build`, and `npm run smoke:env`.
+### Milestone 1 — Scaffold, Spec & Config Validation (`f3d8c17`)
+- **Goal:** Initialize fresh Next.js App Router TypeScript project with strict Zod schemas for orders/decisions, server-side environment validation (no secrets in `NEXT_PUBLIC_*`), health route, and `.env.example`.
+- **Verification:** `npm run typecheck`, `npm run build`, `npm run smoke:env`.
 
-### Milestone 2 — ENSv2 Isolated Order Identities & EAC Proofs *(Pending)*
-- **Planned:** Parent `.eth` resolution, 2 order subnames, 2 isolated `PermissionedResolver` proxies (`--salt`), `grantSetterRoles` (`status`, `txHash`), on-chain revert proof on `maxAmount`, and isolated revoke proof.
+### Milestone 2 — Hedera Bootstrap + Isolated ENSv2 Order Identities & On-Chain Proofs
+- **Goal:**
+  1. Bootstrap Hedera Testnet Agent ECDSA account (`0.0.11742217`) and HCS audit topic (`0.0.11742218`) from the owner account (`0.0.11727964`).
+  2. Implement `src/ens/` against verified Sepolia `ensdomains/contracts-v2@07e55a05` ABI (`PermissionedResolver.grantSetterRoles`, `revokeRoles`, `VerifiableFactory.deployProxy`, `UserRegistry.register`, `UniversalResolver.findResolver`).
+  3. Register `boundorder.eth`, spawn `order-01.boundorder.eth` & `order-02.boundorder.eth` with **2 isolated `PermissionedResolver` proxies**, and execute 3 on-chain Sepolia proofs:
+     - Positive agent `status` write + UniversalResolver match (`true`).
+     - Negative self-escalation proof: agent writing `maxAmount` reverts on-chain (`EACUnauthorizedAccountRoles`, tx `0x9115d955...91e39`).
+     - Per-order isolation proof: revoking `order-01` causes `order-01` agent write to revert (`0x42042435...b89e`) while `order-02` still succeeds (`0x7417a88f...841c`).
+- **Evidence files:** `docs/hedera-bootstrap-evidence.json`, `docs/ens-milestone-2-evidence.json`.
+- **Verification:** `npm run smoke:env` (`allReady: true`), `npm run typecheck`, `npm run build`.
 
 ### Milestone 3 — 3-Signal AI Decision Engine & Fail-Closed Enforcer *(Pending)*
-- **Planned:** Live DEX quote + Pyth Hermes + allowance snapshot, strict LLM JSON decision schema, deterministic fail-closed enforcement.
-
-### Milestone 4 — Hedera SaucerSwap Execution + HCS Audit *(Pending)*
-- **Planned:** `hedera-agent-kit` + `hak-saucerswap-plugin` swap, Native Allowance, Scheduled Transaction human approval, HCS audit log.
-
+### Milestone 4 — Hedera SaucerSwap Execution + Native Allowance + Scheduled Tx + HCS *(Pending)*
 ### Milestone 5 — Uniswap Sepolia Execution + Capped Permit2 *(Pending)*
-- **Planned:** Uniswap Trading API (`/check_approval`, `/quote`, `/swap`) + capped Permit2 (or Universal Router Sepolia fallback via `viem`).
-
-### Milestone 6 — Order-Centric UI, Isolated Cancel & Live Deploy *(Pending)*
-- **Planned:** Interactive order cards, Evaluate Live Market panel, Scheduled Tx approval, isolated Cancel Order, live Vercel deployment.
+### Milestone 6 — Order-Centric UI, Isolated Cancel, Live Deploy & Submission *(Pending)*

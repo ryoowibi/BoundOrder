@@ -1,0 +1,71 @@
+{
+  "network": "sepolia",
+  "timestamp": "2026-12-05T08:20:38.033Z",
+  "ownerAddress": "0xFdf265e4D9Cc767EB4b6116C72957648B02Eab25",
+  "agentAddress": "0x363E4bAe3F4B4B27172B03B03Ae78D81997490Ac",
+  "parentName": "boundorder.eth",
+  "subregistryAddress": "0xf9B967f437D8fe13cE6BA96A695F123dB47B8FA3",
+  "parentResolverAddress": "0x525dD9AB4E1B0ef067F89e4b23c4a544dC2363c2",
+  "orders": {
+    "order01": {
+      "subname": "order-01.boundorder.eth",
+      "resolverAddress": "0x76E404c82AD6fb3fDCE17b90D7F8e385467CE681",
+      "universalResolverMatch": true,
+      "resolvedMaxAmount": "10",
+      "resolvedStatus": "pending",
+      "spawnTx": "0xd517f858d85465cd319ca63ecf5a96217d53ce19394b1751a31eacb11a2bbd65",
+      "mandateTx": "0xa70d0f3f99a6348102a6dae206b48253a59a7284eaa55a4b957695b7b86aa8a0",
+      "grantTxs": {
+        "status": "0x303f86dfd7692927a7cda94e620f364ae2fe1fb412ee072c3fd689b6c3883889",
+        "txHash": "0x744f19e87bfaf3ef78963c2e8ea7af55e8129d480217d1d40ee0cd65b095b884"
+      }
+    },
+    "order02": {
+      "subname": "order-02.boundorder.eth",
+      "resolverAddress": "0x0096aB63aAA45D066a8d86e37dFa60C1D76a70E1",
+      "universalResolverMatch": true,
+      "resolvedMaxAmount": "0.002",
+      "resolvedStatus": "pending",
+      "spawnTx": "0x514d89c2a96aca9b91290017630969933d364784ce2d0600cd2b918464a8a530",
+      "mandateTx": "0xfd6742e1dd2263348a2651c45c12548e45e3a365c73fa3b337ad6d1432a0ad8f",
+      "grantTxs": {
+        "status": "0xe6896b4fdbd2b562c39d5a7be57a0d26920b30093152606d954da1adcad5f9b3",
+        "txHash": "0x6721a99e580ca30e0090b9562e0a4bbf08e5241209f5b12f2ed835a8bf447099"
+      }
+    }
+  },
+  "registration": {
+    "mintMockUsdcTx": "0xd8024bfbebe9d0579497238f50b849eae5742e66f29f5babcdf22077f790e4a8",
+    "commitTx": "0xbaa9bbb3e9299c3e982c93b7785580d3f72b626c9250f626f1c128ed72c07fa4",
+    "approveTx": "0x4652e23a030f5cd20b26a781a524aeff62636899a74a6158d7d5e23d08f38bea",
+    "registerTx": "0x80b8e50b328b0fda281cb36b1c1fa14c3bee686d0a73497561f45356366cb5ef"
+  },
+  "proofs": {
+    "positiveAgentWrite01Tx": "0xba69104c4b46f7770859c9b1ef564cfafe65e2809c93d6f85e4de42c12cb3003",
+    "positiveAgentWrite02Tx": "0x323a122c3a1995f48db285149a23bf1988e04b54a49ee39022061eb7954bdc5e",
+    "selfEscalationMaxAmountRevert": {
+      "simulationError": "The contract function \"setText\" reverted with the following signature:\n0x4b27a133\n\nUnable to decode signature \"0x4b27a133\" as it was not found on the provided ABI.\nMake sure you are using the correct ABI and that the error exists on it.\nYou can look up the dec",
+      "revertedTxHash": "0x9115d9555d709aaacf11a9caa5f2c2a38cff6ed1ac354c6fe94ced5882e91e39",
+      "receiptStatus": "reverted"
+    },
+    "isolatedRevoke01Txs": {
+      "status": "0xfd0043238c2357e6b9b48e1b0cdb943d60b28a0bb868921ae64ee8495c22f4c5",
+      "txHash": "0x35aec3450e8bbff80002da05a30aa54d025b805f5764597edc5d7ea0d3c40ba1"
+    },
+    "postRevokeOrder01Revert": {
+      "simulationError": "The contract function \"setText\" reverted with the following signature:\n0x4b27a133\n\nUnable to decode signature \"0x4b27a133\" as it was not found on the provided ABI.\nMake sure you are using the correct ABI and that the error exists on it.\nYou can look up the dec",
+      "revertedTxHash": "0x4204243572ef14407acd737d09dcfe249808e29ecff28401dff5937e4a0eb89e",
+      "receiptStatus": "reverted"
+    },
+    "postRevokeOrder02StillSucceededTx": "0x7417a88fa74e2a504ff4caf8f6d2faf18cf07907feed445399c7852cbbf5841c",
+    "hasStatusRoleAfterRevoke": {
+      "order01": false,
+      "order02": true
+    },
+    "regrant01ForDemoTxs": {
+      "status": "0x94f9f07ca889d774763970f34360dde847c342c12e1eac34b3c13291ea999636",
+      "txHash": "0xa6a0ffa604740d9704c2dc907c3d76c849c2cf48c74976f757490f524383a600"
+    },
+    "restore02PendingTx": "0x50817e36d456273fc342ad6845f302a9a7c2ca31a7102ce729d337c2b404e477"
+  }
+}
