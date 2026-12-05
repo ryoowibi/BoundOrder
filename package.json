@@ -10,6 +10,7 @@
     "smoke:env": "tsx scripts/check-env.ts"
   },
   "dependencies": {
+    "@hashgraph/sdk": "^2.81.0",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
