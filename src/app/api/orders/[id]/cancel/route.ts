@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cancelOrderIsolated } from "@/orders/lifecycle";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function POST(
   _request: Request,

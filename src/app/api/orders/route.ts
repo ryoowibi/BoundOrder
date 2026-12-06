@@ -15,6 +15,7 @@ import { getUniswapAllowanceStatus } from "@/venues/uniswap/trade";
 import type { Address } from "viem";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function GET() {
   try {

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { approveAndExecuteScheduledOrder } from "@/venues/hedera/saucerswap";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const ApproveScheduleSchema = z.object({
   scheduleId: z.string().min(5),

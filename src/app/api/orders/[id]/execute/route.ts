@@ -8,6 +8,7 @@ import {
 import { executeUniswapSepoliaSwap } from "@/venues/uniswap/trade";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const ExecuteRequestSchema = z.object({
   amount: z.coerce.number().positive(),

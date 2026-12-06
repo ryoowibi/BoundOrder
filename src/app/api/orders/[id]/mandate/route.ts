@@ -7,6 +7,7 @@ import {
 import { grantHederaOrderAllowance } from "@/venues/hedera/saucerswap";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const UpdateMandateSchema = z.object({
   maxAmount: z.string().min(1).optional(),

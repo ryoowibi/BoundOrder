@@ -51,3 +51,9 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
   2. Build order-centric console (`src/components/BoundOrderConsole.tsx`, `src/app/page.tsx`) displaying both ENSv2 order cards, live role isolation matrix, inline Owner mandate editor, 3-signal AI evaluation + fail-closed checklist, bounded execution + Hedera Scheduled Tx approval banner, on-chain EAC revert proof button, isolated Cancel/Reactivate buttons, and live Hedera HCS audit feed.
   3. Finalize `FEEDBACK.md` (Uniswap Trading API + Permit2 DX feedback), `README.md` (verified explorer links, exact line pointers per track, AI attribution), and `SPEC.md`.
 - **Verification:** `npm run typecheck`, `npm run build`, live HTTP smoke test against compiled production server (`GET /` HTTP 200, `GET /api/health` `allReady: true`, `GET /api/orders` returning live ENSv2 + 8 HCS messages + live balances).
+
+### Milestone 7 — Crisp Light Editorial UI/UX Redesign & Vercel Hobby Timeout Protection
+- **Goal:**
+  1. Add `export const maxDuration = 60` across all 8 Next.js API routes (`src/app/api/orders/**`) so live Sepolia/Hedera confirmations do not hit Vercel Hobby's 10s default timeout.
+  2. Replace the generic dark debug UI with a crisp light editorial fintech layout (`Plus Jakarta Sans` + `JetBrains Mono`, warm alabaster `#F7F6F2` canvas, 3-second plain-English hero + 3-step visual flow, dual live ENSv2 Order Passport switcher, focused single-order workspace separating `Market & Execution` from `Test Security Guardrails`, and human-readable Hedera HCS audit ledger).
+- **Verification:** `npm run typecheck`, `npm run build`, live production HTTP check (`GET /` HTTP 200, `GET /api/orders` live ENSv2 + HCS).
