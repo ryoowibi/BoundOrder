@@ -45,4 +45,9 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
 - **Evidence file:** `docs/milestone-5-evidence.json`.
 - **Verification:** `npm run typecheck`, `npm run build`, `npx tsx scripts/test-milestone-5.ts`.
 
-### Milestone 6 — Order-Centric UI, Isolated Cancel, `FEEDBACK.md` & Submission Docs *(In Progress)*
+### Milestone 6 — Order-Centric UI, Isolated Cancel, `FEEDBACK.md` & Submission Docs
+- **Goal:**
+  1. Add `src/orders/lifecycle.ts` and 8 Next.js App Router API routes (`/api/orders`, `/mandate`, `/evaluate`, `/execute`, `/approve-schedule`, `/cancel`, `/reactivate`, `/prove-revert`) backed 100% by live Sepolia ENSv2 + Hedera Mirror Node + Uniswap Trading API state (no hardcoded orders, zero secrets in `NEXT_PUBLIC_*`).
+  2. Build order-centric console (`src/components/BoundOrderConsole.tsx`, `src/app/page.tsx`) displaying both ENSv2 order cards, live role isolation matrix, inline Owner mandate editor, 3-signal AI evaluation + fail-closed checklist, bounded execution + Hedera Scheduled Tx approval banner, on-chain EAC revert proof button, isolated Cancel/Reactivate buttons, and live Hedera HCS audit feed.
+  3. Finalize `FEEDBACK.md` (Uniswap Trading API + Permit2 DX feedback), `README.md` (verified explorer links, exact line pointers per track, AI attribution), and `SPEC.md`.
+- **Verification:** `npm run typecheck`, `npm run build`, live HTTP smoke test against compiled production server (`GET /` HTTP 200, `GET /api/health` `allReady: true`, `GET /api/orders` returning live ENSv2 + 8 HCS messages + live balances).

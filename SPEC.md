@@ -22,22 +22,21 @@ An AI agent evaluates three live market signals and decides whether to `WAIT_DEF
 ### B. 3-Signal AI Decision Engine & Fail-Closed Enforcer
 - Triggered explicitly via UI action **Evaluate Live Market** (no background 24/7 cron).
 - **3 Live Signals:**
-  1. Live DEX quote & estimated price impact (SaucerSwap V1/V2 or Uniswap Sepolia).
-  2. Live market reference price & publish timestamp from **Pyth Hermes** (`https://hermes.pyth.network`).
-  3. Remaining allowance & order-size ratio.
-- **LLM Decision Layer:** Receives only the live signal snapshot + read-only order mandate and returns strict JSON matching `AIDecisionSchema` (`EXECUTE_FULL | EXECUTE_PARTIAL | WAIT_DEFER | REJECT` + concise reasoning).
-- **Deterministic Enforcer (Fail-Closed):** Independently verifies amount `<= maxAmount`, slippage `<= maxSlippageBps`, venue match, active order status, non-stale signals, and sufficient allowance. Any malformed LLM output, timeout, stale signal, or revoked order forces `WAIT_DEFER` or `REJECT`.
+  1. Live DEX quote & estimated price impact (SaucerSwap V1 Router `0.0.19264` on-chain `getAmountsOut` or Uniswap Trading API `/v1/quote` on Sepolia `11155111`).
+  2. Live market reference price & publish timestamp from **Chainlink ETH/USD on Sepolia** (`0x694AA1769357215DE4FAC081bf1f309aDC325306`) and **CoinGecko Live Spot API** *(adopted after Pyth Hermes returned HTTP `unauthorized` during Phase 0 live checks)*.
+  3. Live remaining spend allowance & order-size ratio (Hedera Mirror Node native crypto allowance or Sepolia WETH/Permit2 cap).
+- **LLM Decision Layer:** Receives only the live signal snapshot + read-only ENSv2 order mandate and returns strict JSON matching `AIDecisionSchema` (`EXECUTE_FULL | EXECUTE_PARTIAL | WAIT_DEFER | REJECT` + concise reasoning via Gemini `gemini-3.1-flash-lite` OpenAI-compatible endpoint).
+- **Deterministic Enforcer (Fail-Closed):** Independently verifies live ENSv2 role presence, `maxAmount` lock, active status, signal freshness (`<= 120s`), `estimatedPriceImpactBps <= maxSlippageBps`, and `recommendedAmount <= maxAmount`. Any malformed LLM output, timeout, stale signal, out-of-bounds recommendation, or revoked order forces `WAIT_DEFER` or `REJECT`.
 
 ### C. Venue Execution & Audit Trail
-- **Order #01 — Hedera Testnet (SaucerSwap):**
-  - Uses `@hashgraph/hedera-agent-kit` + `hedera-dev/hak-saucerswap-plugin` (V1 Router `0.0.19264` / V2 Router `0.0.1414040`, WHBAR `0.0.15058`).
-  - Enforced by **Hedera Native Allowance**; orders exceeding the human-approval threshold create a **Hedera Scheduled Transaction** waiting for owner signature.
-  - Every evaluation decision (`WAIT_DEFER`, `REJECT`, `EXECUTE_*`) and swap result is logged to **HCS** and linked on HashScan.
-- **Order #02 — Ethereum Sepolia / Unichain Sepolia (Uniswap):**
-  - Primary: **Uniswap Trading API** (`/check_approval`, `/quote`, `/swap`) with **capped Permit2 allowance** matching the order cap (never unlimited).
-  - Fallback #1 (same Uniswap track): Direct execution via Uniswap Universal Router / SwapRouter on Sepolia using `viem` if Trading API returns no testnet route.
+- **Order #01 — Hedera Testnet (SaucerSwap V1):**
+  - Uses `@hashgraph/sdk` executing directly against SaucerSwap V1 Router (`0.0.19264`, `swapExactETHForTokens`, WHBAR `0.0.15058` → SAUCE `0.0.1183558`) with automatic HTS token association.
+  - Enforced by **Hedera Native Allowance** (`AccountAllowanceApproveTransaction`, capped to ENSv2 `maxAmount`); orders exceeding `humanApprovalThreshold` create a **Hedera Scheduled Transaction** (`ScheduleCreateTransaction`) waiting for Owner `ScheduleSignTransaction`.
+  - Every evaluation decision, scheduled approval, swap execution, EAC revert proof, and isolated cancel is logged to **HCS** (`0.0.11742218`) and linked on HashScan.
+- **Order #02 — Ethereum Sepolia (Uniswap Trading API + Capped Permit2):**
+  - Uses **Uniswap Trading API** (`/v1/check_approval`, `/v1/quote`, `/v1/swap`) on Sepolia (`11155111`) with **strictly capped WETH→Permit2 and Permit2→Universal Router allowances** matching ENSv2 `maxAmount` (1-hour expiry, never unlimited).
 - **Post-Swap Update:** Agent updates the corresponding ENSv2 subname's `status=filled` and `txHash`.
-- **Cancel Order:** Owner cancels a selected order, failing closed in the backend and revoking only that order's isolated ENSv2 resolver role (+ relevant allowance cleanup with honest per-chain status).
+- **Cancel Order:** Owner cancels a selected order, setting ENSv2 `status=cancelled`, revoking only that order's isolated `PermissionedResolver` roles, and resetting venue allowance to `0` (Hedera HBAR allowance or Sepolia WETH + Permit2).
 
 ## 3. Hard Cut List (Out of Scope for 72h MVP)
 - Public order book, 24/7 cron daemon, multi-pair arbitrage, multi-agent fleet/regrow, custom Solidity Uniswap v4 Hooks, Hedera Most Profitable Agent, Bonzo Finance, Tachi, mainnet/bridging, profit claims, mobile app.
