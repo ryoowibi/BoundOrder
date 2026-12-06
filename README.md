@@ -2,6 +2,8 @@
 
 **Every conditional DeFi swap order is an isolated ENSv2 subname.**
 
+- **Live Demo:** [https://bound-order.vercel.app/](https://bound-order.vercel.app/) *(pre-funded Ethereum Sepolia & Hedera Testnet sandbox — judges can run live 3-signal AI evaluations, HCS logs, ENSv2 on-chain revert proofs, and bounded swaps in one click without hunting for testnet faucets)*
+
 Built for **ETHGlobal Agentic Markets (Classic Track — Dec 4–7, 2026)** targeting:
 - **Hedera — Smartest DeFi Agent ($7,000)**
 - **ENS — Best Integration of AI Agents with ENSv2 ($5,000)**
@@ -32,7 +34,7 @@ Most "DeFi AI agents" share a single mutable config file and an unlimited token 
 | `order-02.boundorder.eth` Isolated Resolver | Ethereum Sepolia | [`0x0096aB63...6a70E1`](https://sepolia.etherscan.io/address/0x0096aB63aAA45D066a8d86e37dFa60C1D76a70E1) (`UniversalResolver` match `true`) |
 | **ENSv2 EAC Self-Escalation Revert** (`maxAmount=999999`) | Ethereum Sepolia | [`0x9115d955...91e39`](https://sepolia.etherscan.io/tx/0x9115d9555d709aaacf11a9caa5f2c2a38cff6ed1ac354c6fe94ced5882e91e39) (reverted `0x4b27a133`) |
 | **Per-Order Revoke Isolation** (`order-01` reverted / `order-02` succeeded) | Ethereum Sepolia | Revoke [`0xfd004323...4c5`](https://sepolia.etherscan.io/tx/0xfd0043238c2357e6b9b48e1b0cdb943d60b28a0bb868921ae64ee8495c22f4c5) · Revert [`0x42042435...b89e`](https://sepolia.etherscan.io/tx/0x4204243572ef14407acd737d09dcfe249808e29ecff28401dff5937e4a0eb89e) · Sibling OK [`0x7417a88f...841c`](https://sepolia.etherscan.io/tx/0x7417a88fa74e2a504ff4caf8f6d2faf18cf07907feed445399c7852cbbf5841c) |
-| **Hedera HCS Audit Topic** (Live AI + Execution Logs) | Hedera Testnet | [Topic `0.0.11742218`](https://hashscan.io/testnet/topic/0.0.11742218) (Sequences #1–#8 verified) |
+| **Hedera HCS Audit Topic** (Live AI + Execution Logs) | Hedera Testnet | [Topic `0.0.11742218`](https://hashscan.io/testnet/topic/0.0.11742218) (Live sequences #1–#13+ verified) |
 | **Hedera Native HBAR Allowance (10 HBAR cap)** | Hedera Testnet | [`0.0.11727964-1796533958-880490940`](https://hashscan.io/testnet/transaction/0.0.11727964-1796533958-880490940) |
 | **Autonomous SaucerSwap V1 Swap (`1 HBAR → 55.17 SAUCE`)** | Hedera Testnet | [`0.0.11742217-1796533964-197632797`](https://hashscan.io/testnet/transaction/0.0.11742217-1796533964-197632797) |
 | **Hedera Scheduled Tx (`6 HBAR > 5 HBAR` Human Approval)** | Hedera Testnet | [Schedule `0.0.11757117`](https://hashscan.io/testnet/schedule/0.0.11757117) · Swap [`0.0.11742217-1796534023-123535422`](https://hashscan.io/testnet/transaction/0.0.11742217-1796534023-123535422) |
@@ -91,6 +93,6 @@ npm run dev
 ## AI Attribution & Spec-Driven Workflow
 
 In accordance with ETHGlobal Agentic Markets rules:
-- **Human Builder (`devDedeo`):** Owned problem framing, architecture & security invariants (per-order isolated `PermissionedResolver`, fail-closed enforcer, capped Permit2, Hedera Scheduled Tx threshold), wallet/faucet/API provisioning, GitHub publishing & milestone review, testnet verification, Vercel deployment, and human-voiced demo recording.
-- **AI Assistance:** Assisted with spec-driven scaffolding (`SPEC.md`, `PROMPTS.md`), TypeScript/viem/Hedera SDK adapters (`src/ens/`, `src/engine/`, `src/venues/`), API routes (`src/app/api/`), and UI components (`src/components/BoundOrderConsole.tsx`), verified iteratively against live Sepolia and Hedera Testnet transactions.
+- **Human Builder (`devDedeo`):** Owned problem framing, architecture & security invariants (per-order isolated `PermissionedResolver`, fail-closed enforcer, capped Permit2, Hedera Scheduled Tx threshold), wallet/faucet/API provisioning, GitHub publishing & milestone review, testnet verification, Vercel deployment, Uniswap developer feedback submission, and human-voiced demo recording.
+- **AI Assistance:** Assisted with spec-driven scaffolding (`SPEC.md`, `PROMPTS.md`), TypeScript/viem/Hedera SDK adapters (`src/ens/`, `src/engine/`, `src/venues/`), API routes (`src/app/api/`), and UI components (`src/components/BoundOrderConsole.tsx`, `src/components/BoundOrderVisuals.tsx`), verified iteratively against live Sepolia and Hedera Testnet transactions.
 - See [`SPEC.md`](./SPEC.md) for the locked technical specification and [`PROMPTS.md`](./PROMPTS.md) for the full milestone-by-milestone build log.
