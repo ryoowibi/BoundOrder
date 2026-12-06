@@ -64,3 +64,10 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
   2. Add `src/components/BoundOrderVisuals.tsx`: genuine SVG `feTurbulence` paper grain overlay + soft radial light washes + fading architectural grid (`fffuel.co`-inspired), bespoke custom SVG icons (zero emojis), and a 3D-perspective interactive **Subname Vault Artifact** displaying live ENSv2 parent→subname circuit status in the asymmetric hero.
   3. Refine workspace hierarchy with tactile ceramic card surfaces, animated spend-cap gauge bar, hairline Swiss tables, and micro-motion transitions.
 - **Verification:** `npm run typecheck`, `npm run build`, live production HTTP smoke test (`GET /` HTTP 200, `GET /api/orders` `ok: true`).
+
+### Milestone 9 — Brand Identity, Self-Hosted Fontshare & 3D Interactive Cryptographic Vault (`PASS_VISUAL`)
+- **Goal:**
+  1. Integrate BoundOrder brand assets (`public/brand/logo-mark.png`, `public/brand/logo-full.png`, `src/app/icon.png`, `src/app/apple-icon.png`) and self-host Fontshare fonts (`Switzer`, `Zodiak`, `Zodiak Italic` in `src/app/fonts/`) with zero external font network/cache errors.
+  2. Add lazy-loaded Three.js PBR **3D Interactive Cryptographic Vault** (`src/components/BoundOrderVault3D.tsx`) showing `boundorder.eth` root authority, titanium 24-tick gimbal bounds, orbiting `order-01`/`order-02` crystals reactive to live ENSv2 authorization state, `Pulse Scan` & `Deflect Attack` shockwave controls, cursor spotlight panels, 3-signal laser scan animation, and `prefers-reduced-motion` support.
+  3. Pass independent desktop (1440px) & mobile (390px) live browser visual audit (`PASS_VISUAL`, 0px horizontal overflow, 0 console/network errors).
+- **Verification:** `npm run typecheck`, `npm run build`, live browser audit on desktop 1440px & mobile 390px.

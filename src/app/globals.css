@@ -1,13 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-switzer), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-switzer), ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-zodiak), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
   color-scheme: light;
+  --bo-canvas: #f3f2ee;
+  --bo-surface: #fcfbf9;
+  --bo-well: #eceae3;
+  --bo-ink: #121b1c;
+  --bo-muted: #535f60;
+  --bo-emerald: #0b7a54;
+  --bo-emerald-bright: #25c38c;
+  --bo-crimson: #b42318;
+  --bo-amber: #9a5b06;
 }
 
 html {
@@ -15,56 +25,100 @@ html {
 }
 
 body {
-  background-color: #f4f2ec;
-  color: #121211;
+  background-color: var(--bo-canvas);
+  color: var(--bo-ink);
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-/* Tactile ceramic / architectural card surface (ambientcg + prettysites inspired) */
-.tactile-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
-  border: 1px solid rgba(18, 18, 17, 0.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 2px rgba(18, 18, 17, 0.04),
-    0 12px 32px -12px rgba(18, 18, 17, 0.07);
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
-.tactile-surface {
-  background: linear-gradient(180deg, #f9f8f4 0%, #f2efe8 100%);
-  border: 1px solid rgba(18, 18, 17, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* 3D Perspective Vault Stage */
-.vault-stage {
-  perspective: 1200px;
-}
-
-.vault-plate {
-  transform: rotateY(-5deg) rotateX(4deg);
-  transform-style: preserve-3d;
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Swiss architectural instrument surfaces */
+.mandate-panel {
+  background-color: var(--bo-surface);
+  border: 1px solid rgba(18, 27, 28, 0.13);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    -12px 24px 48px -18px rgba(18, 18, 17, 0.14),
-    0 2px 6px rgba(18, 18, 17, 0.05);
+    0 1px 2px rgba(18, 27, 28, 0.04);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vault-plate:hover {
-  transform: rotateY(-1deg) rotateX(1deg) translateY(-3px);
+.mandate-well {
+  background-color: var(--bo-well);
+  border: 1px solid rgba(18, 27, 28, 0.09);
+}
+
+.blueprint-frame {
+  background: linear-gradient(180deg, #fcfbf9 0%, #f5f4ef 100%);
+  border: 1px solid rgba(18, 27, 28, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    -6px 28px 54px -16px rgba(18, 18, 17, 0.16),
-    0 4px 10px rgba(18, 18, 17, 0.06);
+    0 24px 48px -24px rgba(18, 27, 28, 0.28),
+    0 2px 6px rgba(18, 27, 28, 0.06);
 }
 
-/* Crisp micro-motion */
-@keyframes fadeUp {
+/* Futuristic cursor-tracking ceramic spotlight (zero React re-renders) */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 195, 140, 0.11),
+    rgba(11, 122, 84, 0.03) 42%,
+    transparent 70%
+  );
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* Machined tactile press physics */
+.tactile-press {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Focus visibility for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0b7a54;
+  outline-offset: 2px;
+}
+
+/* Spatial transitions & futuristic micro-motion */
+@keyframes revealUp {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -75,28 +129,127 @@ body {
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-reveal {
+  animation: revealUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-fade-up-delay-1 {
-  animation: fadeUp 540ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-reveal-delay {
+  animation: revealUp 520ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-fade-up-delay-2 {
-  animation: fadeUp 580ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-@keyframes signalFlow {
+.animate-panel-enter {
+  animation: panelEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scanSweep {
   0% {
-    stroke-dashoffset: 24;
+    transform: translateX(-120%);
   }
   100% {
+    transform: translateX(220%);
+  }
+}
+
+.scan-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(37, 195, 140, 0.24),
+    transparent
+  );
+  animation: scanSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes allowanceSheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.allowance-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.allowance-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  animation: allowanceSheen 3.2s ease-in-out infinite;
+}
+
+@keyframes valueFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(11, 122, 84, 0.38);
+    border-color: #0b7a54;
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(11, 122, 84, 0);
+  }
+}
+
+.animate-value-flash {
+  animation: valueFlash 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes busFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
     stroke-dashoffset: 0;
   }
 }
 
-.animate-signal-flow {
+.animate-bus-flow {
   stroke-dasharray: 4 4;
-  animation: signalFlow 1.6s linear infinite;
+  animation: busFlow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-reveal,
+  .animate-reveal-delay,
+  .animate-panel-enter,
+  .animate-value-flash,
+  .animate-bus-flow,
+  .scan-beam::after,
+  .allowance-bar::after {
+    animation: none !important;
+  }
+  .tactile-press:active:not(:disabled) {
+    transform: none;
+  }
 }

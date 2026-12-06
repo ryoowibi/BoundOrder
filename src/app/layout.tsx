@@ -1,17 +1,43 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const mono = JetBrains_Mono({
+const switzer = localFont({
+  src: "./fonts/Switzer-Variable.woff2",
+  variable: "--font-switzer",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+});
+
+const zodiak = localFont({
+  src: [
+    {
+      path: "./fonts/Zodiak-Variable.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Zodiak-VariableItalic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-zodiak",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "BoundOrder — Trade Orders for AI Agents, Never Your Wallet",
   description:
-    "Conditional DeFi orders locked to isolated ENSv2 subnames, evaluated with live 3-signal AI + Hedera HCS audit logs, and executed with strict caps on SaucerSwap & Uniswap.",
+    "Give an AI agent a capped swap order—never full wallet access. Isolated ENSv2 subname mandates, 3-signal AI checks anchored to Hedera HCS, and bounded execution on SaucerSwap & Uniswap.",
 };
 
 export default function RootLayout({
@@ -20,15 +46,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={mono.variable}>
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap"
-        />
-      </head>
-      <body className="min-h-screen bg-[#F4F2EC] text-[#121211] antialiased selection:bg-[#121211] selection:text-[#F4F2EC]">
+    <html
+      lang="en"
+      className={`${switzer.variable} ${zodiak.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#F3F2EE] text-[#121B1C] antialiased selection:bg-[#121B1C] selection:text-[#F3F2EE]">
         {children}
       </body>
     </html>
