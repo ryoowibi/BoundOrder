@@ -38,5 +38,11 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
 - **Evidence file:** `docs/milestone-4-evidence.json`.
 - **Verification:** `npm run typecheck`, `npm run build`, `npx tsx scripts/test-milestone-4.ts`.
 
-### Milestone 5 — Uniswap Sepolia Execution + Capped Permit2 *(In Progress)*
-### Milestone 6 — Order-Centric UI, Isolated Cancel, Live Deploy & Submission *(Pending)*
+### Milestone 5 — Uniswap Sepolia Execution + Capped Permit2
+- **Goal:**
+  1. Implement `src/venues/uniswap/trade.ts` integrating the Uniswap Trading API (`/check_approval`, `/quote`, `/swap`) on Ethereum Sepolia (`11155111`) with **strictly capped WETH→Permit2 and Permit2→Universal Router allowances** matching the ENSv2 `maxAmount` (1-hour expiry, never unlimited `MAX_UINT256`), plus full zero-allowance revocation on order cancel.
+  2. Execute a live `0.0005 WETH → 23.3757 USDC` Sepolia swap (`0x37b03eda...ef22d4`, routing `CLASSIC`), verifying post-swap `WETH→Permit2` allowance decreased from `0.002` to `0.0015 WETH`, updating `order-02.boundorder.eth` `status`/`txHash`, and logging HCS sequence #8.
+- **Evidence file:** `docs/milestone-5-evidence.json`.
+- **Verification:** `npm run typecheck`, `npm run build`, `npx tsx scripts/test-milestone-5.ts`.
+
+### Milestone 6 — Order-Centric UI, Isolated Cancel, `FEEDBACK.md` & Submission Docs *(In Progress)*

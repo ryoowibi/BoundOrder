@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-06T05:17:26.867Z",
+  "ensSubname": "order-02.boundorder.eth",
+  "beforeStatus": {
+    "wethBalanceEth": "0",
+    "wethToPermit2AllowanceEth": "0",
+    "permit2ToRouterAllowanceEth": "0",
+    "permit2ExpirationIso": null
+  },
+  "swap": {
+    "orderId": "order-02",
+    "ensSubname": "order-02.boundorder.eth",
+    "routing": "CLASSIC",
+    "amountInEth": "0.0005",
+    "expectedOutUsdc": "23.3757 USDC",
+    "cappedAllowanceEth": "0.002",
+    "wrapTxHash": "0xf1f8ad4f10660c7a23cd76e5ed5cf128613a83a9cfd525513d30591574457f04",
+    "cappedApproveTxHash": "0x9320d94d0925ae47addc3f44adcf5f1dfdabe2c4b47d0fd9037dc04f340f83a8",
+    "permit2CapTxHash": "0x68f21922a98a477c084e596586f13de8418caf0de0c126255d7274c77d50f037",
+    "swapTxHash": "0x37b03eda406fc8b3a7e536d0e6a82b75dadb7b9e58e9987e6d3a10a859ef22d4",
+    "etherscanSwapUrl": "https://sepolia.etherscan.io/tx/0x37b03eda406fc8b3a7e536d0e6a82b75dadb7b9e58e9987e6d3a10a859ef22d4",
+    "ensStatusTxHash": "0x5e6e4d4e39fd3391aa83b5e5258b09b2ec2457dc4269ebc1e67a04fc589b2d32",
+    "ensTxHashRecordTxHash": "0xfdc9773774a126ce6e6744b9aa7bcf0d560fffadbd9d8100ade0b504d5417966",
+    "hcs": {
+      "topicId": "0.0.11742218",
+      "sequenceNumber": "8",
+      "transactionId": "0.0.11742217@1796534228.827798604",
+      "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+    }
+  },
+  "afterStatus": {
+    "wethBalanceEth": "0.0015",
+    "wethToPermit2AllowanceEth": "0.0015",
+    "permit2ToRouterAllowanceEth": "0.002",
+    "permit2ExpirationIso": "2026-12-06T06:16:17.000Z"
+  }
+}
