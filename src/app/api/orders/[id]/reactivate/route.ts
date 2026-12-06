@@ -1,0 +1,18 @@
+import { NextResponse } from "next/server";
+import { reactivateOrderIsolated } from "@/orders/lifecycle";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(
+  _request: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await context.params;
+    const receipt = await reactivateOrderIsolated(id);
+    return NextResponse.json({ ok: true, ...receipt });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  }
+}

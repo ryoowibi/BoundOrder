@@ -8,7 +8,7 @@ export async function GET() {
     const readiness = getIntegrationReadiness();
     return NextResponse.json({
       service: "BoundOrder",
-      milestone: "1-scaffold-ready",
+      milestone: "6-production-ready",
       timestamp: new Date().toISOString(),
       readiness,
     });
