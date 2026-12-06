@@ -31,6 +31,12 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
 - **Evidence file:** `docs/milestone-3-evidence.json` (live HCS sequences #2 & #3 on topic `0.0.11742218`, plus deterministic fail-closed override proof against a simulated rogue `999999` amount).
 - **Verification:** `npm run typecheck`, `npm run build`, `npx tsx scripts/test-milestone-3.ts`.
 
-### Milestone 4 — Hedera SaucerSwap Execution + Native Allowance + Scheduled Tx + HCS *(In Progress)*
-### Milestone 5 — Uniswap Sepolia Execution + Capped Permit2 *(Pending)*
+### Milestone 4 — Hedera SaucerSwap Execution + Native Allowance + Scheduled Tx + HCS
+- **Goal:**
+  1. Implement `src/venues/hedera/saucerswap.ts` with live Hedera Native HBAR Allowance (`AccountAllowanceApproveTransaction`, capped to ENSv2 `maxAmount`), HTS token association (`SAUCE 0.0.1183558`), SaucerSwap V1 (`0.0.19264`) `swapExactETHForTokens` execution with slippage bounds, and Hedera Scheduled Transactions (`ScheduleCreateTransaction` + `ScheduleSignTransaction`) for orders exceeding `humanApprovalThreshold`.
+  2. Prove both autonomous allowance-pulled swap (`1 HBAR -> SAUCE`, tx `0.0.11742217@1796533964.197632797`) and human-approved scheduled swap (`6 HBAR > 5 HBAR` threshold, Schedule `0.0.11757117`, swap tx `0.0.11742217@1796534023.123535422`), updating `order-01.boundorder.eth` `status`/`txHash` and logging HCS sequences #4–#7 (`386.191071 SAUCE` verified on Mirror Node, remaining native allowance `9 HBAR`).
+- **Evidence file:** `docs/milestone-4-evidence.json`.
+- **Verification:** `npm run typecheck`, `npm run build`, `npx tsx scripts/test-milestone-4.ts`.
+
+### Milestone 5 — Uniswap Sepolia Execution + Capped Permit2 *(In Progress)*
 ### Milestone 6 — Order-Centric UI, Isolated Cancel, Live Deploy & Submission *(Pending)*

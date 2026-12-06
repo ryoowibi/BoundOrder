@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-12-06T05:14:28.287Z",
+  "ownerAccountId": "0.0.11727964",
+  "agentAccountId": "0.0.11742217",
+  "nativeAllowanceGrant": {
+    "ownerAccountId": "0.0.11727964",
+    "spenderAccountId": "0.0.11742217",
+    "amountHbar": 10,
+    "transactionId": "0.0.11727964@1796533958.880490940",
+    "hashscanUrl": "https://hashscan.io/testnet/transaction/0.0.11727964-1796533958-880490940"
+  },
+  "autonomousAllowanceSwap": {
+    "orderId": "order-01",
+    "ensSubname": "order-01.boundorder.eth",
+    "amountInHbar": 1,
+    "expectedOutFormatted": "55.1745 SAUCE",
+    "amountOutMinRaw": "54346849",
+    "routerId": "0.0.19264",
+    "tokenInId": "0.0.15058",
+    "tokenOutId": "0.0.1183558",
+    "hederaTxId": "0.0.11742217@1796533964.197632797",
+    "hashscanTxUrl": "https://hashscan.io/testnet/transaction/0.0.11742217-1796533964-197632797",
+    "ensStatusTxHash": "0x9493caa990dc5ff63c7ef307effd5baff984d7a82bfa1424e842fa565b1b903c",
+    "ensTxHashRecordTxHash": "0x7c8d3017afae6885dd9c9a049d80432da1ed72c52a9868d4e32b7f39c3f25fc2",
+    "hcs": {
+      "topicId": "0.0.11742218",
+      "sequenceNumber": "4",
+      "transactionId": "0.0.11742217@1796533989.076457398",
+      "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+    }
+  },
+  "scheduledApprovalCreated": {
+    "orderId": "order-01",
+    "ensSubname": "order-01.boundorder.eth",
+    "amountHbar": 6,
+    "scheduleId": "0.0.11757117",
+    "createTxId": "0.0.11742217@1796534000.930187351",
+    "hashscanScheduleUrl": "https://hashscan.io/testnet/schedule/0.0.11757117",
+    "ensStatusTxHash": "0x5a6136e55c205f03f01892fb3cc1e4d2d5e58ca3cc8e7ce2cd42b04bcb026a21",
+    "hcs": {
+      "topicId": "0.0.11742218",
+      "sequenceNumber": "5",
+      "transactionId": "0.0.11742217@1796534016.235688440",
+      "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+    }
+  },
+  "scheduledApprovalExecuted": {
+    "scheduleId": "0.0.11757117",
+    "signTxId": "0.0.11727964@1796534015.508630872",
+    "hashscanScheduleUrl": "https://hashscan.io/testnet/schedule/0.0.11757117",
+    "hcsApproved": {
+      "topicId": "0.0.11742218",
+      "sequenceNumber": "6",
+      "transactionId": "0.0.11727964@1796534020.859860133",
+      "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+    },
+    "swap": {
+      "orderId": "order-01",
+      "ensSubname": "order-01.boundorder.eth",
+      "amountInHbar": 6,
+      "expectedOutFormatted": "331.0166 SAUCE",
+      "amountOutMinRaw": "326051354",
+      "routerId": "0.0.19264",
+      "tokenInId": "0.0.15058",
+      "tokenOutId": "0.0.1183558",
+      "hederaTxId": "0.0.11742217@1796534023.123535422",
+      "hashscanTxUrl": "https://hashscan.io/testnet/transaction/0.0.11742217-1796534023-123535422",
+      "ensStatusTxHash": "0xcdba2c38532a0d7e4785bd04b59f6554cfd4d556bd72d0eb4366b9cb790b94fa",
+      "ensTxHashRecordTxHash": "0x0503a2d880bf4807f416500fcb7a46ebc4591786d02690304d4b34bbd503c226",
+      "hcs": {
+        "topicId": "0.0.11742218",
+        "sequenceNumber": "7",
+        "transactionId": "0.0.11742217@1796534052.821166314",
+        "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+      }
+    }
+  },
+  "postSwapState": {
+    "agentSauceBalance": "386.191071",
+    "remainingOwnerToAgentAllowanceHbar": 9
+  }
+}
