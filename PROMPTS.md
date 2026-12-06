@@ -23,7 +23,14 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
 - **Evidence files:** `docs/hedera-bootstrap-evidence.json`, `docs/ens-milestone-2-evidence.json`.
 - **Verification:** `npm run smoke:env` (`allReady: true`), `npm run typecheck`, `npm run build`.
 
-### Milestone 3 — 3-Signal AI Decision Engine & Fail-Closed Enforcer *(Pending)*
-### Milestone 4 — Hedera SaucerSwap Execution + Native Allowance + Scheduled Tx + HCS *(Pending)*
+### Milestone 3 — 3-Signal AI Decision Engine, Fail-Closed Enforcer & HCS Audit Logging
+- **Goal:**
+  1. Add `src/ens/loader.ts` to read all ENSv2 order mandates, `UniversalResolver` bindings, and live `PermissionedResolver` roles directly from Sepolia (zero hardcoded orders).
+  2. Add `src/venues/hedera/client.ts` & `src/venues/hedera/hcs.ts` to submit structured AI decision and lifecycle audit events to HCS topic `0.0.11742218` and fetch live audit messages from Hedera Mirror Node.
+  3. Add `src/engine/signals.ts`, `src/engine/decide.ts`, `src/engine/enforce.ts`, and `src/engine/evaluate.ts` collecting 3 live signals (SaucerSwap V1 / Uniswap Trading API quote + Chainlink Sepolia / CoinGecko reference oracle + live Hedera / Permit2 allowance), invoking Gemini (`gemini-3.1-flash-lite`) with strict JSON schema validation, and enforcing deterministic fail-closed bounds before execution.
+- **Evidence file:** `docs/milestone-3-evidence.json` (live HCS sequences #2 & #3 on topic `0.0.11742218`, plus deterministic fail-closed override proof against a simulated rogue `999999` amount).
+- **Verification:** `npm run typecheck`, `npm run build`, `npx tsx scripts/test-milestone-3.ts`.
+
+### Milestone 4 — Hedera SaucerSwap Execution + Native Allowance + Scheduled Tx + HCS *(In Progress)*
 ### Milestone 5 — Uniswap Sepolia Execution + Capped Permit2 *(Pending)*
 ### Milestone 6 — Order-Centric UI, Isolated Cancel, Live Deploy & Submission *(Pending)*

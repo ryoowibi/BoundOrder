@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-06T05:10:24.714Z",
+  "order01": {
+    "ensSubname": "order-01.boundorder.eth",
+    "signals": {
+      "capturedAtIso": "2026-12-06T05:10:09.923Z",
+      "dexSource": "SaucerSwap V1 Router (0.0.19264)",
+      "dexQuotePrice": 55.167999,
+      "dexExpectedOut": "551.6800 SAUCE",
+      "estimatedPriceImpactBps": 1,
+      "oracleSource": "CoinGecko Live (HBAR/USD ÷ SAUCE/USD)",
+      "referencePrice": 6.476787,
+      "referencePublishedAtIso": "2026-12-06T05:09:42.000Z",
+      "priceDeviationBps": 75178,
+      "allowanceSource": "Hedera Agent HBAR Balance (0.0.11742217; native allowance not yet granted)",
+      "remainingAllowance": "50.0000 HBAR",
+      "orderToAllowanceRatio": 0.2
+    },
+    "aiDecision": {
+      "action": "WAIT_DEFER",
+      "recommendedAmount": "0",
+      "reason": "The price deviation of 75,178 bps indicates a massive discrepancy between the DEX quote and the reference oracle, likely due to testnet pricing volatility, and the native allowance has not been explicitly granted to the agent.",
+      "model": "gemini-3.1-flash-lite",
+      "schemaVersion": "1.0"
+    },
+    "enforcement": {
+      "passed": true,
+      "finalAction": "WAIT_DEFER",
+      "approvedAmount": "0",
+      "executionMode": "NO_EXECUTION",
+      "overriddenFromAi": false
+    },
+    "hcs": {
+      "topicId": "0.0.11742218",
+      "sequenceNumber": "2",
+      "transactionId": "0.0.11742217@1796533806.567330629",
+      "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+    }
+  },
+  "order02": {
+    "ensSubname": "order-02.boundorder.eth",
+    "signals": {
+      "capturedAtIso": "2026-12-06T05:10:18.519Z",
+      "dexSource": "Uniswap Trading API (CLASSIC, chain 11155111)",
+      "dexQuotePrice": 46740,
+      "dexExpectedOut": "93.4800 USDC",
+      "estimatedPriceImpactBps": 17,
+      "oracleSource": "Chainlink Sepolia ETH/USD ($1395.52) · CoinGecko ($1387.61)",
+      "referencePrice": 1395.52,
+      "referencePublishedAtIso": "2026-12-06T04:54:24.000Z",
+      "priceDeviationBps": 324929,
+      "allowanceSource": "Sepolia WETH Balance (Owner 0.0000 + Agent 0.0000 WETH)",
+      "remainingAllowance": "0.000000 WETH",
+      "orderToAllowanceRatio": 999
+    },
+    "aiDecision": {
+      "action": "REJECT",
+      "recommendedAmount": "0",
+      "reason": "The remaining allowance is 0.0000 WETH, making execution impossible. Additionally, the oracle price deviation is extreme (324,929 bps) due to testnet price discrepancies, violating the mandate's 1.5% deviation constraint.",
+      "model": "gemini-3.1-flash-lite",
+      "schemaVersion": "1.0"
+    },
+    "enforcement": {
+      "passed": true,
+      "finalAction": "REJECT",
+      "approvedAmount": "0",
+      "executionMode": "NO_EXECUTION",
+      "overriddenFromAi": false
+    },
+    "hcs": {
+      "topicId": "0.0.11742218",
+      "sequenceNumber": "3",
+      "transactionId": "0.0.11742217@1796533815.089844274",
+      "hashscanUrl": "https://hashscan.io/testnet/topic/0.0.11742218"
+    }
+  },
+  "failClosedOverrideProof": {
+    "simulatedRecommendedAmount": "999999",
+    "finalAction": "REJECT",
+    "overriddenFromAi": true,
+    "violations": [
+      "AI recommendedAmount (999999) violates ENSv2 maxAmount (10)."
+    ]
+  },
+  "mirrorNodeRecentHcsCount": 3
+}
