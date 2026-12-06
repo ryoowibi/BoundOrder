@@ -1,175 +1,41 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BoundOrder } from "@/orders/schema";
-import {
-  BoundOrderVault3D,
-  type VaultPulseMode,
-} from "@/components/BoundOrderVault3D";
 
-/* fffuel.co-inspired tactile paper grain + subtle hairline coordinate grid */
-export function SurfaceAtmosphere() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-    >
-      {/* Subtle architectural radial washes anchored to brand emerald & warm parchment */}
-      <div
-        className="absolute -top-36 right-[-8%] h-[520px] w-[520px] rounded-full opacity-75 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(11,122,84,0.10) 0%, rgba(11,122,84,0.02) 52%, transparent 74%)",
-        }}
-      />
-      <div
-        className="absolute -top-20 left-[-6%] h-[440px] w-[440px] rounded-full opacity-75 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(188,162,118,0.12) 0%, rgba(188,162,118,0.02) 54%, transparent 76%)",
-        }}
-      />
-
-      {/* Fading architectural 48px hairline grid in hero band */}
-      <svg
-        className="absolute inset-x-0 top-0 h-[560px] w-full opacity-[0.34]"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 84% 72% at 50% 14%, black 30%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 84% 72% at 50% 14%, black 30%, transparent 100%)",
-        }}
-      >
-        <defs>
-          <pattern
-            id="bo-swiss-grid"
-            width="48"
-            height="48"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 48 0 L 0 0 0 48"
-              fill="none"
-              stroke="rgba(18,27,28,0.085)"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#bo-swiss-grid)" />
-      </svg>
-
-      {/* Subtle tactile cotton-paper SVG noise overlay */}
-      <svg className="h-full w-full opacity-[0.032] mix-blend-multiply">
-        <filter id="bo-paper-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.82"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#bo-paper-grain)" />
-      </svg>
-    </div>
-  );
-}
-
-/* Cursor-tracking ceramic spotlight surface (60fps CSS variable tracking) */
-export function SpotlightPanel({
-  children,
-  className = "",
+/* Official BoundOrder Brand Mark (B + Ascending Bars) */
+export function BoundOrderLogo({
+  dark = false,
+  compact = false,
 }: {
-  children: ReactNode;
-  className?: string;
+  dark?: boolean;
+  compact?: boolean;
 }) {
-  return (
-    <div
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      }}
-      className={`spotlight-surface ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* Official BoundOrder Brand Mark (B + Ascending Bars, sourced from user brand asset) */
-export function BoundOrderLogo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/logo-mark.png"
-        alt="BoundOrder logo"
-        width={32}
-        height={32}
-        className="h-8 w-8 shrink-0 rounded-lg object-contain transition-transform duration-200 hover:scale-105"
+        alt="BoundOrder"
+        width={28}
+        height={28}
+        className="h-7 w-7 shrink-0 rounded-md object-contain"
       />
       {!compact && (
-        <span className="font-display text-[19px] font-bold tracking-[-0.03em] leading-none">
-          <span className="text-[#121B1C]">Bound</span>
-          <span className="text-[#0B7A54]">Order</span>
+        <span className="text-[17px] font-semibold tracking-[-0.03em] leading-none">
+          <span className={dark ? "text-[#F3F2EE]" : "text-[#0E1113]"}>
+            Bound
+          </span>
+          <span className={dark ? "text-[#34D399]" : "text-[#0B7A54]"}>
+            Order
+          </span>
         </span>
       )}
     </span>
   );
 }
 
-/* Crisp custom inline icons */
-export function LockIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <rect x="4" y="11" width="16" height="10" rx="2" />
-      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-    </svg>
-  );
-}
-
-export function ShieldIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M12 2.5 4.5 6v5.7c0 4.9 3.2 8.7 7.5 9.8 4.3-1.1 7.5-4.9 7.5-9.8V6L12 2.5Z" />
-      <path d="m9 12.2 2 2 4-4.2" />
-    </svg>
-  );
-}
-
-export function SparkleIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M12 3 14.3 9.7 21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z" />
-    </svg>
-  );
-}
-
+/* Clean Minimalist Vector Icons */
 export function ArrowUpRightIcon({
   className = "h-3.5 w-3.5",
 }: {
@@ -180,7 +46,7 @@ export function ArrowUpRightIcon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -191,18 +57,23 @@ export function ArrowUpRightIcon({
   );
 }
 
-export function BoltIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+export function ArrowRightIcon({
+  className = "h-3.5 w-3.5",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
     >
-      <path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12L13 2Z" />
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
     </svg>
   );
 }
@@ -213,7 +84,7 @@ export function RefreshIcon({ className = "h-3.5 w-3.5" }: { className?: string 
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -224,13 +95,13 @@ export function RefreshIcon({ className = "h-3.5 w-3.5" }: { className?: string 
   );
 }
 
-export function CopyIcon({ className = "h-3 w-3" }: { className?: string }) {
+export function CopyIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -241,185 +112,334 @@ export function CopyIcon({ className = "h-3 w-3" }: { className?: string }) {
   );
 }
 
-/* Futuristic Interactive 3D Cryptographic Vault + Live Isolated Subname Switcher */
-export function SubnameVaultArtifact({
-  parentName,
+/* Real Local Ecosystem Protocol Icons (Inspired by Leetaudit's protocol mark craft) */
+const ECOSYSTEM_MARKS = [
+  { name: "ENSv2", src: "/protocols/ens.webp" },
+  { name: "Hedera", src: "/protocols/hedera.webp" },
+  { name: "SaucerSwap", src: "/protocols/saucerswap.webp" },
+  { name: "Uniswap", src: "/protocols/uniswap.webp" },
+  { name: "Chainlink", src: "/protocols/chainlink.webp" },
+];
+
+export function ProtocolMarkStrip() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      {ECOSYSTEM_MARKS.map((item) => (
+        <div
+          key={item.name}
+          className="group inline-flex items-center gap-2 text-xs text-[#5E6568] transition-colors duration-200 hover:text-[#0E1113]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={item.src}
+            alt={item.name}
+            width={20}
+            height={20}
+            className="h-5 w-5 rounded-full object-cover opacity-85 shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:opacity-100"
+          />
+          <span className="font-medium tracking-[-0.01em]">{item.name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* Laurel-Inspired Interactive 3D Frosted-Glass Mandate Monoliths */
+export function GlassMandateMonoliths({
   orders,
   selectedOrderId,
   hederaCapHbar,
   uniswapCapWeth,
-  vaultPulse,
   onSelectOrder,
 }: {
-  parentName: string;
   orders: BoundOrder[];
   selectedOrderId: string;
   hederaCapHbar: number | null;
   uniswapCapWeth: string | null;
-  vaultPulse?: { mode: VaultPulseMode; nonce: number } | null;
   onSelectOrder: (orderId: string) => void;
 }) {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   const order01 = orders.find((o) => o.id === "order-01");
   const order02 = orders.find((o) => o.id === "order-02");
 
-  const auth01 = Boolean(
-    order01?.agentHasStatusRole && order01?.agentHasTxHashRole
-  );
-  const auth02 = Boolean(
-    order02?.agentHasStatusRole && order02?.agentHasTxHashRole
-  );
+  const auth01 =
+    orders.length === 0
+      ? true
+      : Boolean(order01?.agentHasStatusRole && order01?.agentHasTxHashRole);
+  const auth02 =
+    orders.length === 0
+      ? true
+      : Boolean(order02?.agentHasStatusRole && order02?.agentHasTxHashRole);
 
-  const max01 = Number.parseFloat(order01?.mandate.maxAmount ?? "10") || 10;
-  const rem01 = hederaCapHbar ?? 0;
-  const pct01 = Math.max(0, Math.min(100, Math.round((rem01 / max01) * 100)));
-
-  const max02 = Number.parseFloat(order02?.mandate.maxAmount ?? "0.002") || 0.002;
-  const rem02 = uniswapCapWeth ? Number.parseFloat(uniswapCapWeth) : 0;
-  const pct02 = Math.max(0, Math.min(100, Math.round((rem02 / max02) * 100)));
-
-  const channels = [
+  const slabs = [
     {
-      id: order01?.id ?? "order-01",
-      pair: order01?.mandate.pair ?? "WHBAR/SAUCE",
-      venue: "Hedera · SaucerSwap V1",
+      id: "order-01",
+      subname: "order-01",
+      pair: order01?.mandate.pair ?? "WHBAR / SAUCE",
+      venue: "Hedera · SaucerSwap",
+      icon: "/protocols/saucerswap.webp",
+      chainIcon: "/protocols/hedera.webp",
       authorized: auth01,
-      capText:
-        hederaCapHbar !== null
-          ? `${hederaCapHbar.toFixed(1)} / ${max01} HBAR`
-          : "Loading cap…",
-      pct: pct01,
+      allowance:
+        hederaCapHbar !== null ? `${hederaCapHbar.toFixed(1)} HBAR` : "9.0 HBAR",
+      cap: `${order01?.mandate.maxAmount ?? "10"} HBAR cap`,
+      tone: auth01 ? ("emerald" as const) : ("crimson" as const),
+      baseRotateY: -17,
+      offsetY: 0,
     },
     {
-      id: order02?.id ?? "order-02",
-      pair: order02?.mandate.pair ?? "WETH/USDC",
+      id: "order-02",
+      subname: "order-02",
+      pair: order02?.mandate.pair ?? "WETH / USDC",
       venue: "Sepolia · Uniswap API",
+      icon: "/protocols/uniswap.webp",
+      chainIcon: "/protocols/ethereum.webp",
       authorized: auth02,
-      capText: uniswapCapWeth
-        ? `${Number(uniswapCapWeth).toFixed(4)} / ${max02} WETH`
-        : "Loading cap…",
-      pct: pct02,
+      allowance: uniswapCapWeth
+        ? `${Number(uniswapCapWeth).toFixed(4)} WETH`
+        : "0.0015 WETH",
+      cap: `${order02?.mandate.maxAmount ?? "0.002"} WETH cap`,
+      tone: auth02 ? ("silver" as const) : ("crimson" as const),
+      baseRotateY: -22,
+      offsetY: 22,
     },
   ];
 
   return (
-    <div className="blueprint-frame relative overflow-hidden rounded-xl">
-      {/* Top Specification Header Bar */}
-      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#121B1C]/14 bg-[#F7F6F2] px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#121B1C] text-[#25C38C]">
-            <LockIcon className="h-3.5 w-3.5" />
-          </span>
-          <div className="min-w-0">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#535F60]">
-              Root Authority · 3D Vault
+    <div
+      ref={stageRef}
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        setTilt({ x: nx * 10, y: ny * -7 });
+      }}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      className="monolith-stage relative flex flex-col items-center justify-center gap-5 py-4 sm:flex-row sm:items-end sm:gap-6 lg:justify-end"
+    >
+      {slabs.map((slab, idx) => {
+        const isHovered = hoveredId === slab.id;
+        const isSelected = selectedOrderId === slab.id;
+        const toneClass =
+          slab.tone === "emerald"
+            ? "glass-monolith-emerald"
+            : slab.tone === "crimson"
+              ? "glass-monolith-crimson"
+              : "glass-monolith-silver";
+        const accentHex =
+          slab.tone === "emerald"
+            ? "#0B7A54"
+            : slab.tone === "crimson"
+              ? "#B42318"
+              : "#334155";
+        const glowHex =
+          slab.tone === "emerald"
+            ? "#10B981"
+            : slab.tone === "crimson"
+              ? "#EF4444"
+              : "#64748B";
+
+        return (
+          <button
+            key={slab.id}
+            type="button"
+            onMouseEnter={() => setHoveredId(slab.id)}
+            onMouseLeave={() => setHoveredId(null)}
+            onClick={() => {
+              onSelectOrder(slab.id);
+              document
+                .getElementById("orders")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            style={{
+              transform: `rotateY(${
+                isHovered ? slab.baseRotateY * 0.35 + tilt.x : slab.baseRotateY + tilt.x
+              }deg) rotateX(${tilt.y}deg) translateY(${
+                isHovered ? slab.offsetY - 10 : slab.offsetY
+              }px)`,
+            }}
+            className={`glass-monolith ${toneClass} group flex h-[340px] w-full max-w-[260px] flex-col justify-between rounded-[4px] p-5 text-left sm:h-[380px] sm:w-[235px]`}
+          >
+            {/* Top Minimal Monolith Header */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={slab.icon}
+                  alt={slab.venue}
+                  width={22}
+                  height={22}
+                  className="h-5.5 w-5.5 rounded-full object-cover"
+                />
+                <span className="font-mono text-[11px] font-medium text-[#0E1113]">
+                  {slab.subname}
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#4C5457]">
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{
+                    backgroundColor: glowHex,
+                    boxShadow: `0 0 8px ${glowHex}`,
+                  }}
+                />
+                {slab.authorized ? "Active" : "Revoked"}
+              </span>
             </div>
-            <div className="truncate font-mono text-sm font-bold text-[#121B1C]">
-              {parentName}
-            </div>
-          </div>
-        </div>
 
-        <span className="shrink-0 rounded-md border border-[#121B1C]/15 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#121B1C]">
-          2 Isolated Proxies
-        </span>
-      </div>
-
-      {/* Real-Time Interactive WebGL PBR 3D Cryptographic Vault */}
-      <div className="border-b border-[#121B1C]/16">
-        <BoundOrderVault3D
-          selectedOrderId={selectedOrderId}
-          order01Authorized={orders.length === 0 ? true : auth01}
-          order02Authorized={orders.length === 0 ? true : auth02}
-          externalPulse={vaultPulse}
-        />
-      </div>
-
-      {/* Two Interactive Isolated Order Chambers */}
-      <div className="bg-[#FAF9F5] p-3.5">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {channels.map((ch) => {
-            const active = selectedOrderId === ch.id;
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                onClick={() => onSelectOrder(ch.id)}
-                className={`tactile-press group flex flex-col justify-between rounded-lg border p-3 text-left transition-all duration-150 ${
-                  active
-                    ? "border-[#121B1C] bg-white shadow-[0_6px_18px_-12px_rgba(18,27,28,0.28)]"
-                    : "border-[#121B1C]/12 bg-white/75 hover:border-[#121B1C]/45 hover:bg-white"
-                }`}
+            {/* Laurel-Inspired Etched Cryptographic Permission Tree Inside Glass */}
+            <div className="my-2 flex flex-1 items-center justify-center">
+              <svg
+                viewBox="0 0 180 175"
+                className="h-44 w-full"
+                fill="none"
+                aria-hidden="true"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-[#121B1C]">
-                      {ch.id}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${
-                        ch.authorized
-                          ? "bg-[#E4F5EE] text-[#0B7A54]"
-                          : "bg-[#FDECEB] text-[#B42318]"
-                      }`}
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          ch.authorized ? "bg-[#0B7A54]" : "bg-[#B42318]"
-                        }`}
+                {/* Root authority node -> isolated policy split -> bounded execution leaves */}
+                <path
+                  d="M90 16 L54 78 M90 16 L126 78"
+                  stroke="#0E1113"
+                  strokeOpacity="0.28"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M54 78 L34 146 M54 78 L66 146 M126 78 L114 146 M126 78 L146 146"
+                  stroke="#0E1113"
+                  strokeOpacity="0.22"
+                  strokeWidth="0.9"
+                />
+                {idx === 0 && (
+                  <path
+                    d="M90 16 L90 78 L90 146"
+                    stroke={accentHex}
+                    strokeOpacity="0.45"
+                    strokeWidth="1"
+                  />
+                )}
+
+                {/* Root & mid nodes */}
+                <circle cx="90" cy="16" r="3" fill="#FFFFFF" stroke="#0E1113" strokeOpacity="0.45" />
+                <circle cx="54" cy="78" r="2.5" fill="#FFFFFF" stroke="#0E1113" strokeOpacity="0.38" />
+                <circle cx="126" cy="78" r="2.5" fill="#FFFFFF" stroke="#0E1113" strokeOpacity="0.38" />
+                {idx === 0 && (
+                  <circle cx="90" cy="78" r="2.5" fill="#FFFFFF" stroke={accentHex} />
+                )}
+
+                {/* Luminous bounded leaf nodes (echoing Laurel's glowing crystal points) */}
+                {(idx === 0 ? [34, 66, 90, 114, 146] : [34, 66, 114, 146]).map(
+                  (cx, i) => (
+                    <g key={cx}>
+                      <circle
+                        cx={cx}
+                        cy={146}
+                        r="8"
+                        fill={glowHex}
+                        fillOpacity="0.16"
+                        className="animate-node-pulse"
+                        style={{ animationDelay: `${i * 380}ms` }}
                       />
-                      {ch.authorized ? "Active" : "Revoked"}
-                    </span>
-                  </div>
+                      <circle cx={cx} cy={146} r="2.6" fill={glowHex} />
+                    </g>
+                  )
+                )}
+              </svg>
+            </div>
 
-                  <div className="mt-2 font-mono text-[13px] font-bold tracking-tight text-[#121B1C]">
-                    {ch.pair}
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#535F60]">
-                    {ch.venue}
-                  </div>
-                </div>
+            {/* Bottom Quiet Glass Etched Readout */}
+            <div className="border-t border-[#0E1113]/10 pt-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-mono text-xs font-semibold text-[#0E1113]">
+                  {slab.pair}
+                </span>
+                <span className="font-mono text-[11px] tabular-nums text-[#4C5457]">
+                  {slab.allowance}
+                </span>
+              </div>
+              <div className="mt-1 flex items-center justify-between text-[11px] text-[#6B7275]">
+                <span>{slab.venue}</span>
+                <span
+                  className={`transition-transform duration-200 ${
+                    isHovered || isSelected
+                      ? "translate-x-0.5 text-[#0E1113]"
+                      : ""
+                  }`}
+                >
+                  →
+                </span>
+              </div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
-                {/* Live Allowance Bar */}
-                <div className="mt-3 space-y-1.5 border-t border-[#121B1C]/8 pt-2">
-                  <div className="flex items-center justify-between font-mono text-[10px] tabular-nums">
-                    <span className="text-[#535F60]">Allowance</span>
-                    <span className="font-semibold text-[#121B1C]">
-                      {ch.capText}
-                    </span>
-                  </div>
-                  <div className="h-1 w-full overflow-hidden rounded-sm bg-[#E5E3DC]">
-                    <div
-                      className={`allowance-bar h-full transition-all duration-500 ${
-                        ch.authorized ? "bg-[#0B7A54]" : "bg-[#B42318]"
-                      }`}
-                      style={{ width: `${ch.pct}%` }}
-                    />
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+/* Leetaudit-Inspired Scroll-Driven Word-by-Word Editorial Statement */
+export function ScrollRevealStatement({ text }: { text: string }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [progress, setProgress] = useState(1);
 
-      {/* Explicit Permission Wall Footer (Dark Brand Obsidian Strip) */}
-      <div className="grid grid-cols-1 gap-2 border-t border-[#121B1C] bg-[#121B1C] px-4 py-2.5 text-[11px] text-[#E6ECEA] sm:grid-cols-2">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 shrink-0 rounded-xs bg-[#25C38C]" />
-          <span className="truncate">
-            Agent writes:{" "}
-            <code className="font-mono font-semibold text-white">
-              status, txHash
-            </code>
-          </span>
-        </div>
-        <div className="flex items-center gap-2 sm:justify-end">
-          <span className="h-2 w-2 shrink-0 rounded-xs bg-[#F97066]" />
-          <span className="truncate font-mono text-[10px] text-[#B8C4C4]">
-            Hard-revert: <span className="text-white">maxAmount, slippage</span>
-          </span>
-        </div>
-      </div>
+  useEffect(() => {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // Starts revealing as top enters 85% viewport, completes when top passes 26%
+      const raw = (vh * 0.85 - rect.top) / (vh * 0.58);
+      const clamped = Math.max(0.18, Math.min(1, raw));
+      setProgress(clamped);
+    };
+
+    const onScroll = () => {
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const words = text.split(" ");
+
+  return (
+    <div ref={containerRef}>
+      <p className="font-serif-editorial text-[28px] leading-[1.24] tracking-[-0.02em] sm:text-[40px] lg:text-[46px]">
+        {words.map((word, index) => {
+          const threshold = (index + 1) / words.length;
+          const lit = progress >= threshold * 0.92;
+          return (
+            <span
+              key={`${word}-${index}`}
+              className="transition-colors duration-300"
+              style={{
+                color: lit ? "#0E1113" : "#C5C4BE",
+              }}
+            >
+              {word}{" "}
+            </span>
+          );
+        })}
+      </p>
     </div>
   );
 }

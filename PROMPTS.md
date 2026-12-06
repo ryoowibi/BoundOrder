@@ -71,3 +71,9 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
   2. Add lazy-loaded Three.js PBR **3D Interactive Cryptographic Vault** (`src/components/BoundOrderVault3D.tsx`) showing `boundorder.eth` root authority, titanium 24-tick gimbal bounds, orbiting `order-01`/`order-02` crystals reactive to live ENSv2 authorization state, `Pulse Scan` & `Deflect Attack` shockwave controls, cursor spotlight panels, 3-signal laser scan animation, and `prefers-reduced-motion` support.
   3. Pass independent desktop (1440px) & mobile (390px) live browser visual audit (`PASS_VISUAL`, 0px horizontal overflow, 0 console/network errors).
 - **Verification:** `npm run typecheck`, `npm run build`, live browser audit on desktop 1440px & mobile 390px.
+
+### Milestone 10 — Final Minimalist Luxury UI/UX (Gallery Hero → Obsidian Sealed Vault, UI Freeze)
+- **Goal:**
+  1. Eliminate badge clutter and nested boxes in favor of a calm, gallery-grade minimalist architecture inspired by Laurel & Leetaudit: Bright Gallery Hero (`public/visuals/gallery-hero-bg.webp`) with monumental `Zodiak` display typography, two interactive 3D frosted-glass subname monoliths, and locally hosted protocol marks (`public/protocols/`: ENS, Hedera, SaucerSwap, Uniswap, Chainlink, Ethereum).
+  2. Add scroll-illuminating product thesis reveal and smooth transition into the Deep Obsidian Sealed Vault (`#0A0D0F`, `public/visuals/vault-dark-bg.webp`) with hairline allowance bars, badge-free HCS audit ledger + payload viewer, floating glass bottom dock, and full `prefers-reduced-motion` support.
+- **Verification:** `npm run typecheck`, `npm run build` (`/` 14.7 kB), desktop 1440px & mobile 390px local browser render checks (0 console errors, 0px overflow).
