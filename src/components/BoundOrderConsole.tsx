@@ -8,6 +8,16 @@ import type {
   HcsReceipt,
   SignalSnapshot,
 } from "@/orders/schema";
+import {
+  ArrowUpRightIcon,
+  BoltIcon,
+  LockIcon,
+  RefreshIcon,
+  ShieldIcon,
+  SparkleIcon,
+  SubnameVaultArtifact,
+  SurfaceAtmosphere,
+} from "@/components/BoundOrderVisuals";
 
 interface HcsMessageRow {
   sequenceNumber: number;
@@ -99,21 +109,21 @@ function humanStatusLabel(status: string): string {
   }
 }
 
-function statusBadgeStyle(status: string): string {
+function statusPillClass(status: string): string {
   switch (status) {
     case "filled":
-      return "bg-[#E6F4EE] text-[#0D6E4F] border-[#B7E1D0]";
+      return "bg-[#E5F4ED] text-[#0D6E4F] border-[#BDE2D2]";
     case "awaiting_human_approval":
-      return "bg-[#FEF3DC] text-[#9A5B06] border-[#F4D392]";
+      return "bg-[#FEF4DF] text-[#9A5B06] border-[#F3D28E]";
     case "cancelled":
     case "rejected":
-      return "bg-[#FDECEB] text-[#B42318] border-[#F6C5C1]";
+      return "bg-[#FDECEB] text-[#B42318] border-[#F5C2BE]";
     default:
-      return "bg-[#EEF2F6] text-[#2B3A4A] border-[#D5DFE9]";
+      return "bg-[#EFECE5] text-[#35332E] border-[#DFDBD1]";
   }
 }
 
-function decisionBadgeStyle(action: string): string {
+function decisionPillClass(action: string): string {
   switch (action) {
     case "EXECUTE_FULL":
     case "EXECUTE_PARTIAL":
@@ -129,43 +139,43 @@ function humanHcsType(type?: string): { label: string; style: string } {
   switch (type) {
     case "AI_DECISION":
       return {
-        label: "AI Market Check",
-        style: "bg-[#EEF2F6] text-[#273647] border-[#D5DFE9]",
+        label: "AI Check",
+        style: "bg-[#EFECE5] text-[#2D2B27] border-[#DFDBD1]",
       };
     case "ORDER_EXECUTED":
       return {
-        label: "Swap Executed",
-        style: "bg-[#E6F4EE] text-[#0D6E4F] border-[#B7E1D0]",
+        label: "Swap Filled",
+        style: "bg-[#E5F4ED] text-[#0D6E4F] border-[#BDE2D2]",
       };
     case "ORDER_SCHEDULED":
       return {
-        label: "Approval Scheduled",
-        style: "bg-[#FEF3DC] text-[#9A5B06] border-[#F4D392]",
+        label: "Scheduled",
+        style: "bg-[#FEF4DF] text-[#9A5B06] border-[#F3D28E]",
       };
     case "ORDER_APPROVED":
       return {
         label: "Owner Signed",
-        style: "bg-[#E6F4EE] text-[#0D6E4F] border-[#B7E1D0]",
+        style: "bg-[#E5F4ED] text-[#0D6E4F] border-[#BDE2D2]",
       };
     case "ORDER_CANCELLED":
       return {
-        label: "Order Cancelled",
-        style: "bg-[#FDECEB] text-[#B42318] border-[#F6C5C1]",
+        label: "Revoked",
+        style: "bg-[#FDECEB] text-[#B42318] border-[#F5C2BE]",
       };
     case "ORDER_REACTIVATED":
       return {
         label: "Reactivated",
-        style: "bg-[#EEF2F6] text-[#273647] border-[#D5DFE9]",
+        style: "bg-[#EFECE5] text-[#2D2B27] border-[#DFDBD1]",
       };
     case "EAC_REVERT_PROVED":
       return {
         label: "Attack Reverted",
-        style: "bg-[#FDECEB] text-[#B42318] border-[#F6C5C1]",
+        style: "bg-[#FDECEB] text-[#B42318] border-[#F5C2BE]",
       };
     default:
       return {
-        label: type ?? "System Event",
-        style: "bg-[#F2F1EC] text-[#57554E] border-[#E2DFD7]",
+        label: type ?? "Event",
+        style: "bg-[#EFECE5] text-[#57544C] border-[#DFDBD1]",
       };
   }
 }
@@ -251,11 +261,11 @@ export default function BoundOrderConsole() {
       }));
       setBanner(orderId, {
         kind: "success",
-        title: `Market check recorded on Hedera HCS (#${json.hcs.sequenceNumber})`,
-        detail: `Verified decision: ${json.enforcement.finalAction} · Execution mode: ${json.enforcement.executionMode}`,
+        title: `Market evaluation anchored to Hedera HCS (#${json.hcs.sequenceNumber})`,
+        detail: `Enforced verdict: ${json.enforcement.finalAction} · Execution mode: ${json.enforcement.executionMode}`,
         links: [
           {
-            label: `Verify on HashScan (#${json.hcs.sequenceNumber})`,
+            label: `Verify on HashScan #${json.hcs.sequenceNumber}`,
             href: json.hcs.hashscanUrl,
           },
         ],
@@ -291,7 +301,7 @@ export default function BoundOrderConsole() {
     setBusy(
       order.id,
       forceSchedule
-        ? "Creating Hedera Scheduled Transaction for owner approval…"
+        ? "Creating Hedera Scheduled Transaction for owner counter-signature…"
         : order.mandate.venue === "hedera_saucerswap"
           ? "Executing bounded SaucerSwap V1 swap & updating ENSv2…"
           : "Executing Uniswap Trading API swap with capped Permit2…"
@@ -316,7 +326,7 @@ export default function BoundOrderConsole() {
         setBanner(order.id, {
           kind: "success",
           title: `Owner approval scheduled (${json.scheduled.scheduleId})`,
-          detail: `${rawAmt} HBAR exceeds the ${order.mandate.humanApprovalThreshold} HBAR autonomous threshold. Waiting for owner counter-signature on Hedera.`,
+          detail: `${rawAmt} HBAR exceeds the ${order.mandate.humanApprovalThreshold} HBAR autonomous threshold. Waiting for owner signature on Hedera.`,
           links: [
             {
               label: `Schedule ${json.scheduled.scheduleId}`,
@@ -337,11 +347,11 @@ export default function BoundOrderConsole() {
         setBanner(order.id, {
           kind: "success",
           title: isHedera
-            ? `Swap filled: ${json.swap.amountInHbar} HBAR → ~${json.swap.expectedOutFormatted}`
-            : `Swap filled: ${json.swap.amountInEth} WETH → ~${json.swap.expectedOutUsdc}`,
+            ? `Swap settled: ${json.swap.amountInHbar} HBAR → ~${json.swap.expectedOutFormatted}`
+            : `Swap settled: ${json.swap.amountInEth} WETH → ~${json.swap.expectedOutUsdc}`,
           detail: isHedera
-            ? `Settled via SaucerSwap V1 and recorded back to ${order.ensSubname}.`
-            : `Settled via Uniswap Trading API (${json.swap.routing}) under ${json.swap.cappedAllowanceEth} WETH Permit2 cap.`,
+            ? `Executed on SaucerSwap V1 and recorded back to ${order.ensSubname}.`
+            : `Executed via Uniswap Trading API (${json.swap.routing}) under ${json.swap.cappedAllowanceEth} WETH Permit2 cap.`,
           links: [
             {
               label: isHedera ? "View Swap on HashScan" : "View Swap on Etherscan",
@@ -379,7 +389,7 @@ export default function BoundOrderConsole() {
   ) {
     const match = memo.match(/:(\d+(?:\.\d+)?)HBAR/);
     const amountHbar = match ? Number.parseFloat(match[1]) : 6;
-    setBusy(orderId, `Owner counter-signing ${scheduleId} & settling swap…`);
+    setBusy(orderId, `Owner signing ${scheduleId} & settling SaucerSwap swap…`);
     setBanner(orderId, null);
     try {
       const res = await fetch(`/api/orders/${orderId}/approve-schedule`, {
@@ -393,8 +403,8 @@ export default function BoundOrderConsole() {
       }
       setBanner(orderId, {
         kind: "success",
-        title: `Schedule ${scheduleId} signed & swap settled`,
-        detail: `Owner approved ${amountHbar} HBAR on Hedera; SaucerSwap returned ~${json.swap.expectedOutFormatted}.`,
+        title: `Schedule ${scheduleId} counter-signed & swapped`,
+        detail: `Owner approved ${amountHbar} HBAR on Hedera; SaucerSwap settled ~${json.swap.expectedOutFormatted}.`,
         links: [
           { label: "Hedera Schedule", href: json.hashscanScheduleUrl },
           { label: "SaucerSwap Tx", href: json.swap.hashscanTxUrl },
@@ -419,7 +429,7 @@ export default function BoundOrderConsole() {
   async function handleProveRevert(orderId: string) {
     setBusy(
       orderId,
-      "Simulating rogue agent writing maxAmount=999999 on Sepolia…"
+      "Broadcasting unauthorized agent write (maxAmount=999999) on Sepolia…"
     );
     setBanner(orderId, null);
     try {
@@ -437,7 +447,7 @@ export default function BoundOrderConsole() {
           : "Unexpected Non-Revert",
         detail: `The agent attempted to raise maxAmount to 999,999 on ${json.ensSubname}. Its isolated ENSv2 PermissionedResolver rejected the transaction on Sepolia.`,
         links: [
-          { label: "Inspect Reverted Tx on Etherscan", href: json.etherscanUrl },
+          { label: "Inspect Reverted Tx", href: json.etherscanUrl },
           {
             label: `HCS #${json.hcs.sequenceNumber}`,
             href: json.hcs.hashscanUrl,
@@ -459,7 +469,7 @@ export default function BoundOrderConsole() {
   async function handleCancelOrder(orderId: string) {
     setBusy(
       orderId,
-      "Revoking agent access ONLY on this subname resolver & zeroing spend cap…"
+      "Revoking agent access ONLY on this isolated resolver & zeroing spend cap…"
     );
     setBanner(orderId, null);
     try {
@@ -482,13 +492,13 @@ export default function BoundOrderConsole() {
       ];
       if (json.hederaAllowanceRevoke?.hashscanUrl) {
         links.push({
-          label: "Hedera Allowance → 0 HBAR",
+          label: "Hedera Cap → 0 HBAR",
           href: json.hederaAllowanceRevoke.hashscanUrl,
         });
       }
       if (json.uniswapAllowanceRevoke?.etherscanPermit2RevokeUrl) {
         links.push({
-          label: "Permit2 Allowance → 0 WETH",
+          label: "Permit2 Cap → 0 WETH",
           href: json.uniswapAllowanceRevoke.etherscanPermit2RevokeUrl,
         });
       }
@@ -496,7 +506,7 @@ export default function BoundOrderConsole() {
         kind: "revert",
         title: `${json.ensSubname} cancelled & isolated`,
         detail:
-          "Agent permissions were revoked on this subname's resolver and venue allowance was reset to 0. Look at the sibling order ticket above — it stays Authorized and untouched.",
+          "Agent permissions were revoked on this subname resolver and spend allowance reset to 0. Notice the sibling subname remains Authorized and unaffected.",
         links,
       });
       await loadOrders(true);
@@ -512,7 +522,7 @@ export default function BoundOrderConsole() {
   }
 
   async function handleReactivateOrder(orderId: string) {
-    setBusy(orderId, "Re-granting isolated ENSv2 roles & restoring spend cap…");
+    setBusy(orderId, "Restoring isolated ENSv2 roles & spend cap as Owner…");
     setBanner(orderId, null);
     try {
       const res = await fetch(`/api/orders/${orderId}/reactivate`, {
@@ -526,7 +536,7 @@ export default function BoundOrderConsole() {
         kind: "success",
         title: `${json.ensSubname} reactivated`,
         detail:
-          "Owner restored status/txHash permissions on this isolated resolver and returned the order to Ready.",
+          "Owner restored scoped status/txHash roles on this isolated resolver and returned the order to Ready.",
         links: [
           {
             label: "ENSv2 Reactivate Tx",
@@ -615,166 +625,250 @@ export default function BoundOrderConsole() {
   const activeEval = activeOrder ? evalByOrder[activeOrder.id] : undefined;
   const activeBanner = activeOrder ? bannerByOrder[activeOrder.id] : null;
 
+  // Live Spend Cap Gauge ratio
+  const maxCapNum = Number.parseFloat(activeOrder?.mandate.maxAmount ?? "1") || 1;
+  const liveCapNum = isHedera
+    ? (data?.balances.hederaOwnerToAgentAllowanceHbar ?? 0)
+    : Number.parseFloat(
+        data?.balances.uniswapAllowance?.wethToPermit2AllowanceEth ?? "0"
+      );
+  const capPct = Math.max(0, Math.min(100, Math.round((liveCapNum / maxCapNum) * 100)));
+
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#141413]">
-      {/* Minimal Editorial Top Bar */}
-      <nav className="sticky top-0 z-20 border-b border-[#E5E2DC] bg-[#F7F6F2]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#141413] font-mono text-xs font-bold text-[#F7F6F2]">
-              B/
-            </div>
-            <span className="text-[15px] font-bold tracking-tight text-[#141413]">
+    <div className="relative min-h-screen text-[#121211]">
+      <SurfaceAtmosphere />
+
+      {/* Minimal Editorial Header */}
+      <header className="sticky top-0 z-30 border-b border-[#121211]/8 bg-[#F4F2EC]/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <a href="#" className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#121211] font-display text-sm font-extrabold tracking-tight text-[#F4F2EC]">
+              BO
+            </span>
+            <span className="font-display text-lg font-bold tracking-tight text-[#121211]">
               BoundOrder
             </span>
-            <span className="hidden rounded-full border border-[#DDD9D0] bg-white px-2.5 py-0.5 font-mono text-[11px] text-[#57554E] sm:inline-block">
-              {data?.parentName ?? "boundorder.eth"}
-            </span>
-          </div>
+          </a>
 
-          <div className="hidden items-center gap-6 text-xs font-medium text-[#57554E] md:flex">
-            <a href="#how-it-works" className="hover:text-[#141413]">
-              How it works
+          <nav className="hidden items-center gap-8 text-[13px] font-medium text-[#5C5952] md:flex">
+            <a href="#orders" className="transition hover:text-[#121211]">
+              Orders
             </a>
-            <a href="#orders" className="hover:text-[#141413]">
-              Live Orders
+            <a
+              href="#orders"
+              onClick={() => setDeskTab("guardrails")}
+              className="transition hover:text-[#121211]"
+            >
+              Guardrails
             </a>
-            <a href="#audit" className="hover:text-[#141413]">
-              Audit Ledger
+            <a href="#audit" className="transition hover:text-[#121211]">
+              HCS Audit
             </a>
-          </div>
+            {data && (
+              <a
+                href={data.hashscanTopicUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-xs text-[#0D6E4F] hover:underline"
+              >
+                Topic {data.hcsTopicId}
+                <ArrowUpRightIcon className="h-3 w-3" />
+              </a>
+            )}
+          </nav>
 
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CBE6D9] bg-[#EDF8F3] px-2.5 py-1 text-[11px] font-medium text-[#0D6E4F]">
+            <span className="hidden items-center gap-2 rounded-full border border-[#121211]/10 bg-white/80 px-3 py-1.5 text-[11px] font-medium text-[#121211] sm:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0D6E4F]" />
-              Sepolia &amp; Hedera Live
+              Testnets Live
             </span>
             <button
               type="button"
               onClick={() => void loadOrders()}
-              className="rounded-lg border border-[#DCD8CF] bg-white px-3 py-1.5 text-xs font-medium text-[#141413] transition hover:border-[#141413]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#121211]/15 bg-white px-3.5 py-1.5 text-xs font-medium text-[#121211] transition hover:border-[#121211]"
             >
-              Refresh
+              <RefreshIcon className="h-3.5 w-3.5" />
+              Sync
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <main className="mx-auto max-w-6xl px-6 pb-20 pt-10">
-        {/* 3-Second Product Hero */}
-        <section id="how-it-works" className="border-b border-[#E5E2DC] pb-10">
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-[#0D6E4F]">
-              Bounded DeFi Execution for AI Agents
-            </p>
-            <h1 className="mt-3 text-3xl font-bold leading-[1.12] tracking-tight text-[#141413] sm:text-5xl">
-              Give an AI agent a trade order — never your wallet.
+      <main className="mx-auto max-w-6xl px-6 pb-24">
+        {/* Asymmetric Editorial Hero + 3D Interactive Vault Artifact */}
+        <section className="grid grid-cols-1 items-center gap-12 pb-14 pt-12 lg:grid-cols-12 lg:pt-16">
+          <div className="animate-fade-up lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#121211]/12 bg-white/85 px-3.5 py-1 text-[11px] font-medium text-[#4A4740]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0D6E4F]" />
+              ENSv2 Isolated Resolvers · Hedera HCS · Uniswap Trading API
+            </div>
+
+            <h1 className="font-display mt-5 text-[42px] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#121211] sm:text-[58px]">
+              Trade orders for AI agents.{" "}
+              <span className="text-[#0D6E4F]">Never your wallet.</span>
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#57554E]">
-              Each conditional swap lives on its own{" "}
-              <strong className="font-semibold text-[#141413]">
+
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#57544C]">
+              Every conditional swap lives on its own{" "}
+              <strong className="font-semibold text-[#121211]">
                 ENSv2 subname
-              </strong>{" "}
-              with an isolated smart-contract resolver. You lock the spending cap
-              and slippage; the AI evaluates live markets, logs every decision to{" "}
-              <strong className="font-semibold text-[#141413]">Hedera HCS</strong>
-              , and swaps strictly within bounds it can never escalate.
+              </strong>
+              . You lock the spending limit and slippage; the AI checks live
+              markets, records its reasoning to{" "}
+              <strong className="font-semibold text-[#121211]">
+                Hedera HCS
+              </strong>
+              , and executes strictly inside cryptographic bounds it cannot
+              escalate.
             </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#orders"
+                onClick={() => setDeskTab("trade")}
+                className="inline-flex items-center gap-2 rounded-full bg-[#121211] px-6 py-3 text-[13px] font-semibold text-[#F4F2EC] transition hover:bg-[#2A2926]"
+              >
+                Inspect Live Orders
+                <ArrowUpRightIcon className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#orders"
+                onClick={() => setDeskTab("guardrails")}
+                className="inline-flex items-center gap-2 rounded-full border border-[#121211]/18 bg-white/85 px-5 py-3 text-[13px] font-semibold text-[#121211] transition hover:border-[#121211] hover:bg-white"
+              >
+                <ShieldIcon className="h-4 w-4 text-[#B42318]" />
+                Test Rogue AI Attack
+              </a>
+            </div>
+
+            {/* Minimal Swiss Hairline Metric Strip (No 3-card SaaS bloat) */}
+            <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-[#121211]/10 pt-5">
+              <div>
+                <div className="font-display text-2xl font-bold tracking-tight text-[#121211]">
+                  1:1
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#6A675E]">
+                  Subname per order proxy
+                </div>
+              </div>
+              <div>
+                <div className="font-display text-2xl font-bold tracking-tight text-[#121211]">
+                  3 Signals
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#6A675E]">
+                  DEX, oracle &amp; live cap
+                </div>
+              </div>
+              <div>
+                <div className="font-display text-2xl font-bold tracking-tight text-[#0D6E4F]">
+                  Zero
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#6A675E]">
+                  Unlimited token approvals
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* 3-Step Visual Story */}
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-[#E5E2DC] bg-white p-4">
-              <div className="font-mono text-[11px] font-semibold text-[#0D6E4F]">
-                01 · LOCK BOUNDS ON ENSv2
-              </div>
-              <p className="mt-1.5 text-sm font-semibold text-[#141413]">
-                1 Order = 1 Isolated Subname
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#57554E]">
-                Owner locks <code className="font-mono">maxAmount</code> and{" "}
-                <code className="font-mono">maxSlippageBps</code> on a dedicated{" "}
-                <code className="font-mono">PermissionedResolver</code>. The AI
-                can only write <code className="font-mono">status</code> and{" "}
-                <code className="font-mono">txHash</code>.
+          <div className="animate-fade-up-delay-1 lg:col-span-5">
+            <SubnameVaultArtifact
+              parentName={data?.parentName ?? "boundorder.eth"}
+              orders={data?.orders ?? []}
+              selectedOrderId={selectedOrderId}
+              hederaCapHbar={
+                data ? data.balances.hederaOwnerToAgentAllowanceHbar : null
+              }
+              uniswapCapWeth={
+                data?.balances.uniswapAllowance?.wethToPermit2AllowanceEth ?? null
+              }
+              onSelectOrder={(id) => {
+                setSelectedOrderId(id);
+                setEditingOrder(null);
+              }}
+            />
+          </div>
+        </section>
+
+        {/* Sleek Swiss 3-Step Process Strip */}
+        <section className="animate-fade-up-delay-2 border-y border-[#121211]/10 py-5">
+          <div className="grid grid-cols-1 gap-4 text-xs md:grid-cols-3 md:gap-8">
+            <div className="flex items-start gap-3">
+              <span className="font-mono text-[11px] font-bold text-[#0D6E4F]">
+                01
+              </span>
+              <p className="leading-relaxed text-[#4E4B44]">
+                <strong className="font-semibold text-[#121211]">
+                  Lock bounds on ENSv2.
+                </strong>{" "}
+                Owner sets cap &amp; slippage on a dedicated{" "}
+                <code className="font-mono text-[11px]">PermissionedResolver</code>.
               </p>
             </div>
-            <div className="rounded-xl border border-[#E5E2DC] bg-white p-4">
-              <div className="font-mono text-[11px] font-semibold text-[#0D6E4F]">
-                02 · AI CHECKS 3 LIVE SIGNALS
-              </div>
-              <p className="mt-1.5 text-sm font-semibold text-[#141413]">
-                Market Quote + Oracle + Allowance
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#57554E]">
-                Reads live SaucerSwap / Uniswap quotes, Chainlink &amp; CoinGecko
-                prices, and remaining spend caps, then anchors Gemini&apos;s
-                structured reasoning onto Hedera HCS.
+            <div className="flex items-start gap-3">
+              <span className="font-mono text-[11px] font-bold text-[#0D6E4F]">
+                02
+              </span>
+              <p className="leading-relaxed text-[#4E4B44]">
+                <strong className="font-semibold text-[#121211]">
+                  AI evaluates &amp; logs to HCS.
+                </strong>{" "}
+                Gemini scores live quotes, oracles, and allowance before a
+                deterministic fail-closed check.
               </p>
             </div>
-            <div className="rounded-xl border border-[#E5E2DC] bg-white p-4">
-              <div className="font-mono text-[11px] font-semibold text-[#0D6E4F]">
-                03 · EXECUTE OR HARD-REVERT
-              </div>
-              <p className="mt-1.5 text-sm font-semibold text-[#141413]">
-                Capped Swaps &amp; Instant Isolation
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#57554E]">
-                Enforced by Hedera Native Allowances, Scheduled Owner Approvals,
-                and capped Permit2. Cancelling one subname never breaks your
-                other active orders.
+            <div className="flex items-start gap-3">
+              <span className="font-mono text-[11px] font-bold text-[#0D6E4F]">
+                03
+              </span>
+              <p className="leading-relaxed text-[#4E4B44]">
+                <strong className="font-semibold text-[#121211]">
+                  Bounded swap or hard revert.
+                </strong>{" "}
+                SaucerSwap + Scheduled Tx &amp; Uniswap capped Permit2. Revoking
+                one order never touches another.
               </p>
             </div>
           </div>
         </section>
 
         {/* Live Orders Workspace */}
-        <section id="orders" className="pt-10">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <section id="orders" className="pt-14">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold tracking-tight text-[#141413]">
-                Live Order Passports
-              </h2>
-              <p className="text-xs text-[#57554E]">
-                Select an ENSv2 subname order below. Both tickets stay visible so
-                you can verify per-order permission isolation in real time.
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0D6E4F]">
+                Live Testnet Console
               </p>
+              <h2 className="font-display mt-1 text-3xl font-bold tracking-[-0.025em] text-[#121211]">
+                Order Mandate Passports
+              </h2>
             </div>
+
             {data && (
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#57554E]">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#6A675E]">
                 <span>Owner {shortAddr(data.signers.evmOwner)}</span>
-                <span>·</span>
+                <span className="text-[#C8C4BA]">/</span>
                 <span>Agent {shortAddr(data.signers.evmAgent)}</span>
-                <span>·</span>
-                <a
-                  href={data.hashscanTopicUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#0D6E4F] underline decoration-[#B7E1D0] underline-offset-2 hover:text-[#141413]"
-                >
-                  HCS {data.hcsTopicId} ↗
-                </a>
               </div>
             )}
           </div>
 
           {loading && !data && (
-            <div className="mt-6 rounded-2xl border border-[#E5E2DC] bg-white p-12 text-center text-sm text-[#57554E]">
-              Loading live ENSv2 subname mandates from Ethereum Sepolia &amp;
-              Hedera Mirror Node…
+            <div className="tactile-card mt-6 rounded-2xl p-12 text-center text-sm text-[#6A675E]">
+              Reading live ENSv2 resolvers on Ethereum Sepolia &amp; Hedera
+              Mirror Node…
             </div>
           )}
 
           {error && (
-            <div className="mt-6 rounded-2xl border border-[#F6C5C1] bg-[#FDECEB] p-4 text-sm text-[#B42318]">
+            <div className="mt-6 rounded-2xl border border-[#F5C2BE] bg-[#FDECEB] p-4 text-sm text-[#B42318]">
               Could not load live on-chain state: {error}
             </div>
           )}
 
           {data && (
             <>
-              {/* Dual Subname Ticket Switcher (Makes Isolation Instantly Visible) */}
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* Dual Subname Selector Bar (Isolation Visible Side-by-Side) */}
+              <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {data.orders.map((order) => {
                   const isSelected = activeOrder?.id === order.id;
                   const authorized = Boolean(
@@ -790,58 +884,46 @@ export default function BoundOrderConsole() {
                         setSelectedOrderId(order.id);
                         setEditingOrder(null);
                       }}
-                      className={`group flex flex-col gap-3 rounded-2xl border p-5 text-left transition ${
+                      className={`group flex items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left transition-all duration-200 ${
                         isSelected
-                          ? "border-[#141413] bg-white shadow-[0_4px_20px_rgba(20,20,19,0.06)]"
-                          : "border-[#E5E2DC] bg-white/65 hover:border-[#B9B4A9] hover:bg-white"
+                          ? "border-[#121211] bg-white shadow-[0_8px_24px_-12px_rgba(18,18,17,0.16)]"
+                          : "border-[#121211]/10 bg-white/60 hover:border-[#121211]/30 hover:bg-white"
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-sm font-bold text-[#141413]">
-                              {order.ensSubname}
-                            </span>
-                            {isSelected && (
-                              <span className="rounded bg-[#141413] px-1.5 py-0.5 font-mono text-[10px] font-medium text-white">
-                                ACTIVE VIEW
-                              </span>
-                            )}
-                          </div>
-                          <div className="mt-1 text-xs text-[#57554E]">
-                            {order.mandate.pair} ·{" "}
-                            {isHed
-                              ? "Hedera Testnet (SaucerSwap V1)"
-                              : "Ethereum Sepolia (Uniswap API)"}
-                          </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="truncate font-mono text-[13px] font-bold text-[#121211]">
+                            {order.ensSubname}
+                          </span>
                         </div>
+                        <div className="mt-1 flex items-center gap-2 text-xs text-[#6A675E]">
+                          <span className="font-semibold text-[#121211]">
+                            {order.mandate.pair}
+                          </span>
+                          <span>·</span>
+                          <span>
+                            {isHed ? "Hedera SaucerSwap" : "Sepolia Uniswap"}
+                          </span>
+                        </div>
+                      </div>
 
+                      <div className="flex shrink-0 flex-col items-end gap-1.5">
                         <span
-                          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusBadgeStyle(order.status)}`}
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusPillClass(order.status)}`}
                         >
                           {humanStatusLabel(order.status)}
                         </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFECE6] pt-3 text-xs">
-                        <div className="flex items-center gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold ${
+                            authorized ? "text-[#0D6E4F]" : "text-[#B42318]"
+                          }`}
+                        >
                           <span
-                            className={`inline-flex items-center gap-1.5 font-medium ${
-                              authorized ? "text-[#0D6E4F]" : "text-[#B42318]"
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              authorized ? "bg-[#0D6E4F]" : "bg-[#B42318]"
                             }`}
-                          >
-                            <span
-                              className={`h-2 w-2 rounded-full ${
-                                authorized ? "bg-[#0D6E4F]" : "bg-[#B42318]"
-                              }`}
-                            />
-                            {authorized
-                              ? "Agent Authorized (Scoped)"
-                              : "Agent Revoked (Isolated)"}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[11px] text-[#57554E]">
-                          Cap: {order.mandate.maxAmount} {isHed ? "HBAR" : "WETH"}
+                          />
+                          {authorized ? "Authorized" : "Revoked"}
                         </span>
                       </div>
                     </button>
@@ -851,43 +933,39 @@ export default function BoundOrderConsole() {
 
               {/* Focused Single-Order Workspace */}
               {activeOrder && (
-                <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  {/* LEFT (5 cols): The Mandate Passport */}
-                  <div className="flex flex-col gap-5 rounded-2xl border border-[#E5E2DC] bg-white p-6 lg:col-span-5">
-                    <div className="flex items-start justify-between gap-3 border-b border-[#EFECE6] pb-4">
-                      <div>
-                        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#7A776E]">
-                          ENSv2 Order Mandate
-                        </span>
-                        <h3 className="mt-1 font-mono text-lg font-bold text-[#141413]">
-                          {activeOrder.ensSubname}
-                        </h3>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#57554E]">
-                          {activeOrder.resolverAddress && (
-                            <a
-                              href={`https://sepolia.etherscan.io/address/${activeOrder.resolverAddress}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="font-mono underline decoration-[#D4D0C8] underline-offset-2 hover:text-[#141413]"
-                            >
-                              Resolver {shortAddr(activeOrder.resolverAddress)} ↗
-                            </a>
-                          )}
-                          {activeOrder.universalResolverMatch && (
-                            <span className="rounded bg-[#E6F4EE] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#0D6E4F]">
-                              UniversalResolver ✓
-                            </span>
-                          )}
+                <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  {/* LEFT (5 cols): Mandate Passport Ledger */}
+                  <div className="tactile-card flex flex-col justify-between gap-6 rounded-[22px] p-6 lg:col-span-5">
+                    <div className="space-y-5">
+                      {/* Passport Title */}
+                      <div className="flex items-start justify-between gap-3 border-b border-[#121211]/8 pb-4">
+                        <div>
+                          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78756C]">
+                            Active Subname Passport
+                          </div>
+                          <h3 className="font-display mt-1 text-xl font-bold tracking-tight text-[#121211]">
+                            {activeOrder.ensSubname}
+                          </h3>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#6A675E]">
+                            {activeOrder.resolverAddress && (
+                              <a
+                                href={`https://sepolia.etherscan.io/address/${activeOrder.resolverAddress}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 font-mono text-[11px] text-[#4A4740] underline decoration-[#D4D0C7] underline-offset-2 hover:text-[#121211]"
+                              >
+                                {shortAddr(activeOrder.resolverAddress)}
+                                <ArrowUpRightIcon className="h-3 w-3" />
+                              </a>
+                            )}
+                            {activeOrder.universalResolverMatch && (
+                              <span className="rounded-full bg-[#E5F4ED] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0D6E4F]">
+                                UniversalResolver ✓
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </div>
 
-                    {/* Zone 1: Owner-Locked Bounds */}
-                    <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-4">
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141413]">
-                          <span>🔒</span> Locked to Owner (AI Cannot Modify)
-                        </span>
                         <button
                           type="button"
                           disabled={Boolean(activeBusy)}
@@ -896,19 +974,22 @@ export default function BoundOrderConsole() {
                               ? setEditingOrder(null)
                               : startEditMandate(activeOrder)
                           }
-                          className="text-xs font-medium text-[#0D6E4F] hover:underline disabled:opacity-40"
+                          className="shrink-0 rounded-full border border-[#121211]/12 bg-[#F8F6F1] px-3 py-1 text-[11px] font-semibold text-[#121211] transition hover:border-[#121211] disabled:opacity-40"
                         >
-                          {editingOrder === activeOrder.id
-                            ? "Cancel"
-                            : "Edit as Owner"}
+                          {editingOrder === activeOrder.id ? "Close" : "Edit"}
                         </button>
                       </div>
 
+                      {/* Owner-Locked Mandate Table or Editor */}
                       {editingOrder === activeOrder.id ? (
-                        <div className="mt-3 space-y-3 text-xs">
+                        <div className="space-y-3 rounded-2xl border border-[#121211]/10 bg-[#F9F8F4] p-4 text-xs">
+                          <div className="inline-flex items-center gap-1.5 font-semibold text-[#121211]">
+                            <LockIcon className="h-3.5 w-3.5 text-[#0D6E4F]" />
+                            Update Owner-Locked Bounds
+                          </div>
                           <div className="grid grid-cols-3 gap-2">
                             <label className="flex flex-col gap-1">
-                              <span className="text-[#57554E]">
+                              <span className="text-[11px] text-[#6A675E]">
                                 Max ({unitLabel})
                               </span>
                               <input
@@ -919,11 +1000,13 @@ export default function BoundOrderConsole() {
                                     maxAmount: e.target.value,
                                   }))
                                 }
-                                className="rounded-lg border border-[#D4D0C8] bg-white px-2.5 py-1.5 font-mono text-[#141413]"
+                                className="rounded-lg border border-[#121211]/15 bg-white px-2.5 py-1.5 font-mono text-[#121211]"
                               />
                             </label>
                             <label className="flex flex-col gap-1">
-                              <span className="text-[#57554E]">Slippage bps</span>
+                              <span className="text-[11px] text-[#6A675E]">
+                                Slippage bps
+                              </span>
                               <input
                                 value={editForm.maxSlippageBps}
                                 onChange={(e) =>
@@ -932,11 +1015,11 @@ export default function BoundOrderConsole() {
                                     maxSlippageBps: e.target.value,
                                   }))
                                 }
-                                className="rounded-lg border border-[#D4D0C8] bg-white px-2.5 py-1.5 font-mono text-[#141413]"
+                                className="rounded-lg border border-[#121211]/15 bg-white px-2.5 py-1.5 font-mono text-[#121211]"
                               />
                             </label>
                             <label className="flex flex-col gap-1">
-                              <span className="text-[#57554E]">
+                              <span className="text-[11px] text-[#6A675E]">
                                 Sign &gt; ({unitLabel})
                               </span>
                               <input
@@ -947,13 +1030,13 @@ export default function BoundOrderConsole() {
                                     humanApprovalThreshold: e.target.value,
                                   }))
                                 }
-                                className="rounded-lg border border-[#D4D0C8] bg-white px-2.5 py-1.5 font-mono text-[#141413]"
+                                className="rounded-lg border border-[#121211]/15 bg-white px-2.5 py-1.5 font-mono text-[#121211]"
                               />
                             </label>
                           </div>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[#57554E]">
-                              Strategy Rule (read by AI)
+                            <span className="text-[11px] text-[#6A675E]">
+                              Strategy Intent
                             </span>
                             <textarea
                               rows={2}
@@ -964,106 +1047,115 @@ export default function BoundOrderConsole() {
                                   strategyIntent: e.target.value,
                                 }))
                               }
-                              className="rounded-lg border border-[#D4D0C8] bg-white px-2.5 py-1.5 text-[#141413]"
+                              className="rounded-lg border border-[#121211]/15 bg-white px-2.5 py-1.5 text-[#121211]"
                             />
                           </label>
                           <button
                             type="button"
                             disabled={Boolean(activeBusy)}
                             onClick={() => void handleSaveMandate(activeOrder.id)}
-                            className="w-full rounded-lg bg-[#141413] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2C2C2A] disabled:opacity-40"
+                            className="w-full rounded-xl bg-[#121211] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2A2926] disabled:opacity-40"
                           >
-                            Save Bounds to ENSv2 (Owner Tx)
+                            Save to ENSv2 (Owner Tx)
                           </button>
                         </div>
                       ) : (
-                        <div className="mt-3 space-y-3">
-                          <div className="grid grid-cols-2 gap-3 text-xs">
-                            <div>
-                              <div className="text-[#7A776E]">Trading Pair</div>
-                              <div className="mt-0.5 font-mono text-sm font-bold text-[#141413]">
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="inline-flex items-center gap-1.5 font-semibold text-[#121211]">
+                              <LockIcon className="h-3.5 w-3.5 text-[#0D6E4F]" />
+                              Owner-Locked Mandate
+                            </span>
+                            <span className="font-mono text-[10px] text-[#78756C]">
+                              AI CANNOT WRITE
+                            </span>
+                          </div>
+
+                          <dl className="divide-y divide-[#121211]/6 rounded-2xl border border-[#121211]/8 bg-[#FAF9F5] px-4 text-xs">
+                            <div className="flex items-center justify-between py-2.5">
+                              <dt className="text-[#6A675E]">Pair</dt>
+                              <dd className="font-mono font-bold text-[#121211]">
                                 {activeOrder.mandate.pair}
-                              </div>
+                              </dd>
                             </div>
-                            <div>
-                              <div className="text-[#7A776E]">Max Spend Cap</div>
-                              <div className="mt-0.5 font-mono text-sm font-bold text-[#141413]">
+                            <div className="flex items-center justify-between py-2.5">
+                              <dt className="text-[#6A675E]">Max Spend Cap</dt>
+                              <dd className="font-mono font-bold text-[#121211]">
                                 {activeOrder.mandate.maxAmount} {unitLabel}
-                              </div>
+                              </dd>
                             </div>
-                            <div>
-                              <div className="text-[#7A776E]">Max Slippage</div>
-                              <div className="mt-0.5 font-mono font-semibold text-[#141413]">
+                            <div className="flex items-center justify-between py-2.5">
+                              <dt className="text-[#6A675E]">Max Slippage</dt>
+                              <dd className="font-mono font-semibold text-[#121211]">
                                 {(activeOrder.mandate.maxSlippageBps / 100).toFixed(
                                   2
                                 )}
                                 % ({activeOrder.mandate.maxSlippageBps} bps)
-                              </div>
+                              </dd>
                             </div>
-                            <div>
-                              <div className="text-[#7A776E]">
-                                Human Approval Above
-                              </div>
-                              <div className="mt-0.5 font-mono font-semibold text-[#141413]">
+                            <div className="flex items-center justify-between py-2.5">
+                              <dt className="text-[#6A675E]">
+                                Human Sign Above
+                              </dt>
+                              <dd className="font-mono font-semibold text-[#121211]">
                                 {activeOrder.mandate.humanApprovalThreshold}{" "}
                                 {unitLabel}
-                              </div>
+                              </dd>
                             </div>
-                          </div>
-                          <div className="rounded-lg border border-[#ECE9E2] bg-white p-2.5 text-xs leading-relaxed text-[#57554E]">
+                          </dl>
+
+                          <p className="text-xs leading-relaxed text-[#5C5952]">
                             &ldquo;{activeOrder.mandate.strategyIntent}&rdquo;
-                          </div>
+                          </p>
                         </div>
                       )}
-                    </div>
 
-                    {/* Zone 2: Agent-Writable Scope + Live On-Chain Cap */}
-                    <div className="grid grid-cols-2 gap-3 text-xs">
-                      <div className="rounded-xl border border-[#E5E2DC] p-3.5">
-                        <div className="text-[#7A776E]">
-                          Agent Scope (ENSv2)
+                      {/* Live On-Chain Spend Cap Gauge */}
+                      <div className="space-y-2 border-t border-[#121211]/8 pt-4">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-[#5C5952]">
+                            {isHedera
+                              ? "Live Hedera Native Allowance"
+                              : "Live Sepolia Permit2 Cap"}
+                          </span>
+                          <span className="font-mono font-bold text-[#121211]">
+                            {isHedera
+                              ? `${liveCapNum.toFixed(2)} / ${activeOrder.mandate.maxAmount} HBAR`
+                              : `${liveCapNum.toFixed(4)} / ${activeOrder.mandate.maxAmount} WETH`}
+                          </span>
                         </div>
-                        <div
-                          className={`mt-1 font-semibold ${
-                            roleActive ? "text-[#0D6E4F]" : "text-[#B42318]"
-                          }`}
-                        >
-                          {roleActive ? "status & txHash only" : "Revoked"}
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8E5DC]">
+                          <div
+                            className="h-full rounded-full bg-[#0D6E4F] transition-all duration-500"
+                            style={{ width: `${capPct}%` }}
+                          />
                         </div>
-                        <div className="mt-1 font-mono text-[11px] text-[#7A776E]">
-                          maxAmount:{" "}
-                          {activeOrder.agentHasMaxAmountRole
-                            ? "UNLOCKED"
-                            : "DENIED"}
-                        </div>
-                      </div>
-
-                      <div className="rounded-xl border border-[#E5E2DC] p-3.5">
-                        <div className="text-[#7A776E]">
-                          {isHedera ? "Hedera Native Cap" : "Sepolia Permit2 Cap"}
-                        </div>
-                        <div className="mt-1 font-mono font-bold text-[#141413]">
-                          {isHedera
-                            ? `${data.balances.hederaOwnerToAgentAllowanceHbar.toFixed(2)} HBAR`
-                            : data.balances.uniswapAllowance
-                              ? `${Number(data.balances.uniswapAllowance.wethToPermit2AllowanceEth).toFixed(4)} WETH`
-                              : "—"}
-                        </div>
-                        <div className="mt-1 font-mono text-[11px] text-[#7A776E]">
-                          {isHedera
-                            ? `Agent holds ${data.balances.hederaAgentSauce ?? "0"} SAUCE`
-                            : data.balances.uniswapAllowance
-                              ? `WETH bal: ${Number(data.balances.uniswapAllowance.wethBalanceEth).toFixed(4)}`
-                              : "—"}
+                        <div className="flex items-center justify-between font-mono text-[10px] text-[#78756C]">
+                          <span>
+                            Agent ENSv2 scope:{" "}
+                            <strong
+                              className={
+                                roleActive ? "text-[#0D6E4F]" : "text-[#B42318]"
+                              }
+                            >
+                              {roleActive ? "status, txHash" : "REVOKED"}
+                            </strong>
+                          </span>
+                          <span>
+                            {isHedera
+                              ? `Agent holds ${data.balances.hederaAgentSauce ?? "0"} SAUCE`
+                              : `Wallet ${Number(data.balances.uniswapAllowance?.wethBalanceEth ?? 0).toFixed(4)} WETH`}
+                          </span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Last Settled Execution Link */}
+                    {/* Latest On-Chain Receipt Footer */}
                     {activeOrder.lastTxHash && (
-                      <div className="flex items-center justify-between rounded-xl border border-[#ECE9E2] bg-[#FAF9F6] px-3.5 py-2.5 text-xs">
-                        <span className="text-[#57554E]">
-                          Latest ENSv2 <code className="font-mono">txHash</code>
+                      <div className="flex items-center justify-between rounded-xl bg-[#F4F2EC] px-3.5 py-2.5 text-xs">
+                        <span className="text-[#5C5952]">
+                          Last settled{" "}
+                          <code className="font-mono text-[11px]">txHash</code>
                         </span>
                         <a
                           href={
@@ -1073,70 +1165,74 @@ export default function BoundOrderConsole() {
                           }
                           target="_blank"
                           rel="noreferrer"
-                          className="font-mono font-semibold text-[#0D6E4F] hover:underline"
+                          className="inline-flex items-center gap-1 font-mono font-semibold text-[#0D6E4F] hover:underline"
                         >
-                          {shortAddr(activeOrder.lastTxHash)} ↗
+                          {shortAddr(activeOrder.lastTxHash)}
+                          <ArrowUpRightIcon className="h-3 w-3" />
                         </a>
                       </div>
                     )}
                   </div>
 
-                  {/* RIGHT (7 cols): Interactive Action Desk */}
-                  <div className="flex flex-col gap-5 rounded-2xl border border-[#E5E2DC] bg-white p-6 lg:col-span-7">
-                    {/* Clean Desk Tabs */}
-                    <div className="flex items-center justify-between border-b border-[#EFECE6] pb-3">
-                      <div className="inline-flex rounded-xl bg-[#F2F1EC] p-1 text-xs font-semibold">
+                  {/* RIGHT (7 cols): Focused Action Desk */}
+                  <div className="tactile-card flex flex-col gap-6 rounded-[22px] p-6 lg:col-span-7">
+                    {/* Crisp Segmented Desk Tabs */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#121211]/8 pb-4">
+                      <div className="inline-flex rounded-full border border-[#121211]/10 bg-[#F4F2EC] p-1 text-xs font-semibold">
                         <button
                           type="button"
                           onClick={() => setDeskTab("trade")}
-                          className={`rounded-lg px-4 py-1.5 transition ${
+                          className={`rounded-full px-4 py-1.5 transition ${
                             deskTab === "trade"
-                              ? "bg-white text-[#141413] shadow-xs"
-                              : "text-[#6A675F] hover:text-[#141413]"
+                              ? "bg-[#121211] text-white"
+                              : "text-[#5C5952] hover:text-[#121211]"
                           }`}
                         >
-                          Market &amp; Execution
+                          Live Market &amp; Swap
                         </button>
                         <button
                           type="button"
                           onClick={() => setDeskTab("guardrails")}
-                          className={`rounded-lg px-4 py-1.5 transition ${
+                          className={`rounded-full px-4 py-1.5 transition ${
                             deskTab === "guardrails"
-                              ? "bg-white text-[#141413] shadow-xs"
-                              : "text-[#6A675F] hover:text-[#141413]"
+                              ? "bg-[#121211] text-white"
+                              : "text-[#5C5952] hover:text-[#121211]"
                           }`}
                         >
-                          Test Security Guardrails
+                          Security Guardrails
                         </button>
                       </div>
-                      <span className="hidden font-mono text-[11px] text-[#7A776E] sm:inline">
-                        {isHedera ? "SaucerSwap V1 · Hedera" : "Uniswap API · Sepolia"}
+
+                      <span className="font-mono text-[11px] text-[#78756C]">
+                        {isHedera
+                          ? "SaucerSwap V1 · Hedera Testnet"
+                          : "Uniswap Trading API · Sepolia"}
                       </span>
                     </div>
 
-                    {/* Busy Progress Bar */}
+                    {/* Active Progress Banner */}
                     {activeBusy && (
-                      <div className="flex items-center gap-3 rounded-xl border border-[#D5DFE9] bg-[#F4F7FA] px-4 py-3 text-xs font-medium text-[#273647]">
-                        <span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-[#141413]" />
+                      <div className="animate-fade-up flex items-center gap-3 rounded-2xl border border-[#121211]/12 bg-[#F8F6F1] px-4 py-3 text-xs font-medium text-[#121211]">
+                        <span className="h-2.5 w-2.5 animate-ping rounded-full bg-[#0D6E4F]" />
                         <span>{activeBusy}</span>
                       </div>
                     )}
 
-                    {/* Action Receipt Banner */}
+                    {/* Action Receipt Slip */}
                     {activeBanner && (
                       <div
-                        className={`rounded-xl border p-4 text-xs ${
+                        className={`animate-fade-up rounded-2xl border p-4 text-xs ${
                           activeBanner.kind === "success"
-                            ? "border-[#B7E1D0] bg-[#EDF8F3] text-[#0B5940]"
+                            ? "border-[#BDE2D2] bg-[#EDF8F3] text-[#0B5940]"
                             : activeBanner.kind === "revert"
-                              ? "border-[#F4D392] bg-[#FFF9EB] text-[#854D0E]"
-                              : "border-[#F6C5C1] bg-[#FDECEB] text-[#B42318]"
+                              ? "border-[#F3D28E] bg-[#FFF9EB] text-[#854D0E]"
+                              : "border-[#F5C2BE] bg-[#FDECEB] text-[#B42318]"
                         }`}
                       >
-                        <div className="text-sm font-bold">
+                        <div className="font-display text-sm font-bold">
                           {activeBanner.title}
                         </div>
-                        <p className="mt-1 leading-relaxed opacity-95">
+                        <p className="mt-1 leading-relaxed opacity-90">
                           {activeBanner.detail}
                         </p>
                         {activeBanner.links && activeBanner.links.length > 0 && (
@@ -1147,9 +1243,10 @@ export default function BoundOrderConsole() {
                                 href={l.href}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded-lg border border-current/20 bg-white/80 px-2.5 py-1 font-mono text-[11px] font-semibold hover:bg-white"
+                                className="inline-flex items-center gap-1 rounded-full border border-current/20 bg-white/85 px-3 py-1 font-mono text-[11px] font-semibold transition hover:bg-white"
                               >
-                                {l.label} ↗
+                                {l.label}
+                                <ArrowUpRightIcon className="h-3 w-3" />
                               </a>
                             ))}
                           </div>
@@ -1158,87 +1255,90 @@ export default function BoundOrderConsole() {
                     )}
 
                     {deskTab === "trade" ? (
-                      <div className="flex flex-col gap-5">
-                        {/* Pending Hedera Scheduled Approvals (if any) */}
+                      <div className="divide-y divide-[#121211]/8">
+                        {/* Pending Hedera Scheduled Approvals */}
                         {isHedera && unexecutedSchedules.length > 0 && (
-                          <div className="rounded-xl border border-[#F4D392] bg-[#FFF9EB] p-4 text-xs">
-                            <div className="font-semibold text-[#9A5B06]">
-                              Pending Human-in-the-Loop Approval (Hedera Schedule)
-                            </div>
-                            {unexecutedSchedules.slice(0, 2).map((s) => (
-                              <div
-                                key={s.scheduleId}
-                                className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#F4D392]/70 bg-white px-3 py-2.5"
-                              >
-                                <div>
-                                  <a
-                                    href={s.hashscanUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="font-mono font-bold text-[#9A5B06] hover:underline"
-                                  >
-                                    Schedule {s.scheduleId} ↗
-                                  </a>
-                                  <div className="text-[11px] text-[#57554E]">
-                                    {s.memo}
-                                  </div>
-                                </div>
-                                <button
-                                  type="button"
-                                  disabled={Boolean(activeBusy)}
-                                  onClick={() =>
-                                    void handleApproveSchedule(
-                                      activeOrder.id,
-                                      s.scheduleId,
-                                      s.memo
-                                    )
-                                  }
-                                  className="rounded-lg bg-[#B45309] px-3.5 py-1.5 font-semibold text-white hover:bg-[#92400E] disabled:opacity-40"
-                                >
-                                  Owner Sign &amp; Execute
-                                </button>
+                          <div className="pb-5">
+                            <div className="rounded-2xl border border-[#F3D28E] bg-[#FFF9EB] p-4 text-xs">
+                              <div className="font-display text-sm font-bold text-[#9A5B06]">
+                                Pending Owner Signature (Hedera Schedule)
                               </div>
-                            ))}
+                              {unexecutedSchedules.slice(0, 2).map((s) => (
+                                <div
+                                  key={s.scheduleId}
+                                  className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F3D28E]/70 bg-white px-3.5 py-2.5"
+                                >
+                                  <div>
+                                    <a
+                                      href={s.hashscanUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex items-center gap-1 font-mono font-bold text-[#9A5B06] hover:underline"
+                                    >
+                                      Schedule {s.scheduleId}
+                                      <ArrowUpRightIcon className="h-3 w-3" />
+                                    </a>
+                                    <div className="text-[11px] text-[#6A675E]">
+                                      {s.memo}
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    disabled={Boolean(activeBusy)}
+                                    onClick={() =>
+                                      void handleApproveSchedule(
+                                        activeOrder.id,
+                                        s.scheduleId,
+                                        s.memo
+                                      )
+                                    }
+                                    className="rounded-full bg-[#B45309] px-4 py-1.5 font-semibold text-white transition hover:bg-[#92400E] disabled:opacity-40"
+                                  >
+                                    Owner Sign &amp; Execute
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         )}
 
-                        {/* STEP 1: Ask AI to Evaluate Market */}
-                        <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-5">
-                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        {/* Row 01: AI 3-Signal Market Check */}
+                        <div className="pb-6">
+                          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                              <span className="font-mono text-[11px] font-semibold text-[#7A776E]">
-                                STEP 1 · LIVE AI ANALYSIS
-                              </span>
-                              <h4 className="mt-0.5 text-sm font-bold text-[#141413]">
-                                Evaluate 3 live signals before trading
+                              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78756C]">
+                                <SparkleIcon className="h-3 w-3 text-[#0D6E4F]" />
+                                Step 01 · Live 3-Signal Check
+                              </div>
+                              <h4 className="font-display mt-1 text-base font-bold text-[#121211]">
+                                Ask AI to evaluate live market conditions
                               </h4>
-                              <p className="mt-0.5 text-xs text-[#57554E]">
-                                Fetches live DEX quote, oracle price, and spend
-                                cap, runs Gemini + fail-closed checks, and logs
-                                to Hedera HCS.
+                              <p className="mt-0.5 text-xs text-[#6A675E]">
+                                Compares DEX quote, oracle price, and spend cap,
+                                then anchors reasoning to Hedera HCS.
                               </p>
                             </div>
                             <button
                               type="button"
                               disabled={Boolean(activeBusy)}
                               onClick={() => void handleEvaluate(activeOrder.id)}
-                              className="shrink-0 rounded-xl bg-[#141413] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2E2E2B] disabled:opacity-40"
+                              className="shrink-0 rounded-full bg-[#121211] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2C2B28] disabled:opacity-40"
                             >
-                              Ask AI to Check Market
+                              Evaluate Live Market
                             </button>
                           </div>
 
-                          {/* Live Evaluation Output */}
+                          {/* Crisp Decision Slip */}
                           {activeEval && (
-                            <div className="mt-4 space-y-3 border-t border-[#E5E2DC] pt-4">
+                            <div className="animate-fade-up mt-5 rounded-2xl border border-[#121211]/10 bg-[#FAF9F5] p-4">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
                                   <span
-                                    className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-bold ${decisionBadgeStyle(activeEval.enforcement.finalAction)}`}
+                                    className={`rounded-full px-3 py-0.5 font-mono text-[11px] font-bold ${decisionPillClass(activeEval.enforcement.finalAction)}`}
                                   >
                                     {activeEval.enforcement.finalAction}
                                   </span>
-                                  <span className="font-mono text-[11px] text-[#57554E]">
+                                  <span className="font-mono text-[11px] text-[#6A675E]">
                                     {activeEval.aiDecision.model}
                                   </span>
                                 </div>
@@ -1246,67 +1346,65 @@ export default function BoundOrderConsole() {
                                   href={activeEval.hcs.hashscanUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="font-mono text-[11px] font-semibold text-[#0D6E4F] hover:underline"
+                                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0D6E4F] hover:underline"
                                 >
-                                  HCS Seq #{activeEval.hcs.sequenceNumber} ↗
+                                  HCS #{activeEval.hcs.sequenceNumber}
+                                  <ArrowUpRightIcon className="h-3 w-3" />
                                 </a>
                               </div>
 
-                              <p className="rounded-lg border border-[#E5E2DC] bg-white p-3 text-xs leading-relaxed text-[#2C2C2A]">
+                              <p className="mt-3 text-xs leading-relaxed text-[#2C2B28]">
                                 {activeEval.aiDecision.reason}
                               </p>
 
-                              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                                <div className="rounded-lg border border-[#E5E2DC] bg-white p-3">
-                                  <div className="text-[11px] text-[#7A776E]">
-                                    1. Live DEX Quote
+                              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#121211]/8 pt-3.5 sm:grid-cols-3">
+                                <div>
+                                  <div className="font-mono text-[10px] uppercase text-[#78756C]">
+                                    1 · Live DEX Quote
                                   </div>
-                                  <div className="mt-0.5 font-mono text-xs font-bold text-[#141413]">
+                                  <div className="mt-1 font-mono text-xs font-bold text-[#121211]">
                                     {activeEval.signals.dexExpectedOut}
                                   </div>
-                                  <div className="mt-0.5 text-[11px] text-[#57554E]">
-                                    Impact:{" "}
-                                    {activeEval.signals.estimatedPriceImpactBps}{" "}
+                                  <div className="text-[11px] text-[#6A675E]">
+                                    Impact {activeEval.signals.estimatedPriceImpactBps}{" "}
                                     bps
                                   </div>
                                 </div>
-                                <div className="rounded-lg border border-[#E5E2DC] bg-white p-3">
-                                  <div className="text-[11px] text-[#7A776E]">
-                                    2. Oracle Reference
+                                <div>
+                                  <div className="font-mono text-[10px] uppercase text-[#78756C]">
+                                    2 · Oracle Reference
                                   </div>
-                                  <div className="mt-0.5 font-mono text-xs font-bold text-[#141413]">
+                                  <div className="mt-1 font-mono text-xs font-bold text-[#121211]">
                                     {activeEval.signals.referencePrice}
                                   </div>
-                                  <div className="mt-0.5 text-[11px] text-[#57554E]">
-                                    Deviation:{" "}
-                                    {activeEval.signals.priceDeviationBps} bps
+                                  <div className="text-[11px] text-[#6A675E]">
+                                    Dev {activeEval.signals.priceDeviationBps} bps
                                   </div>
                                 </div>
-                                <div className="rounded-lg border border-[#E5E2DC] bg-white p-3">
-                                  <div className="text-[11px] text-[#7A776E]">
-                                    3. Spend Allowance
+                                <div>
+                                  <div className="font-mono text-[10px] uppercase text-[#78756C]">
+                                    3 · Spend Cap
                                   </div>
-                                  <div className="mt-0.5 font-mono text-xs font-bold text-[#141413]">
+                                  <div className="mt-1 font-mono text-xs font-bold text-[#121211]">
                                     {activeEval.signals.remainingAllowance}
                                   </div>
-                                  <div className="mt-0.5 text-[11px] text-[#57554E]">
-                                    Ratio:{" "}
-                                    {activeEval.signals.orderToAllowanceRatio}x
+                                  <div className="text-[11px] text-[#6A675E]">
+                                    Ratio {activeEval.signals.orderToAllowanceRatio}x
                                   </div>
                                 </div>
                               </div>
 
-                              <div>
+                              <div className="mt-3.5 border-t border-[#121211]/8 pt-3">
                                 <button
                                   type="button"
                                   onClick={() => setShowChecks((v) => !v)}
-                                  className="text-[11px] font-semibold text-[#57554E] hover:text-[#141413]"
+                                  className="font-mono text-[11px] font-semibold text-[#5C5952] hover:text-[#121211]"
                                 >
-                                  {showChecks ? "▾ Hide" : "▸ Show"} 7
-                                  Deterministic Fail-Closed Safety Checks
+                                  {showChecks ? "− Hide" : "+ Inspect"} 7
+                                  Deterministic Fail-Closed Checks
                                 </button>
                                 {showChecks && (
-                                  <div className="mt-2 space-y-1.5 rounded-lg border border-[#E5E2DC] bg-white p-3 text-[11px]">
+                                  <div className="mt-2.5 space-y-1.5 text-[11px]">
                                     {activeEval.enforcement.checks.map((c) => (
                                       <div
                                         key={c.name}
@@ -1321,7 +1419,7 @@ export default function BoundOrderConsole() {
                                         >
                                           {c.passed ? "✓" : "✕"} {c.name}
                                         </span>
-                                        <span className="text-right text-[#57554E]">
+                                        <span className="text-right text-[#6A675E]">
                                           {c.detail}
                                         </span>
                                       </div>
@@ -1333,25 +1431,26 @@ export default function BoundOrderConsole() {
                           )}
                         </div>
 
-                        {/* STEP 2: Bounded Execution */}
-                        <div className="rounded-xl border border-[#E5E2DC] bg-white p-5">
-                          <span className="font-mono text-[11px] font-semibold text-[#7A776E]">
-                            STEP 2 · BOUNDED EXECUTION
-                          </span>
-                          <h4 className="mt-0.5 text-sm font-bold text-[#141413]">
-                            Execute swap within ENSv2 cap (≤{" "}
+                        {/* Row 02: Bounded Execution */}
+                        <div className="pt-6">
+                          <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78756C]">
+                            <BoltIcon className="h-3 w-3 text-[#0D6E4F]" />
+                            Step 02 · Bounded Execution
+                          </div>
+                          <h4 className="font-display mt-1 text-base font-bold text-[#121211]">
+                            Run swap inside ENSv2 cap (≤{" "}
                             {activeOrder.mandate.maxAmount} {unitLabel})
                           </h4>
-                          <p className="mt-0.5 text-xs text-[#57554E]">
+                          <p className="mt-0.5 text-xs text-[#6A675E]">
                             {isHedera
-                              ? `Orders ≤ ${activeOrder.mandate.humanApprovalThreshold} HBAR swap autonomously via Native Allowance; larger orders create a Hedera Scheduled Transaction for Owner sign-off.`
-                              : `Executes via Uniswap Trading API on Sepolia with capped Permit2 allowance (strictly ≤ ${activeOrder.mandate.maxAmount} WETH, 1-hour expiry).`}
+                              ? `≤ ${activeOrder.mandate.humanApprovalThreshold} HBAR executes autonomously via Native Allowance; larger trades create a Hedera Scheduled Transaction for Owner sign-off.`
+                              : `Settles via Uniswap Trading API on Sepolia using strictly capped WETH→Permit2 allowance (1-hour TTL).`}
                           </p>
 
                           <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                            <div className="flex flex-1 items-center gap-2 rounded-xl border border-[#D4D0C8] bg-[#FAF9F6] px-3.5 py-2">
-                              <span className="text-xs font-medium text-[#7A776E]">
-                                Spend
+                            <div className="flex flex-1 items-center gap-2 rounded-full border border-[#121211]/15 bg-[#FAF9F5] px-4 py-2.5 focus-within:border-[#121211]">
+                              <span className="text-xs font-medium text-[#78756C]">
+                                Amount
                               </span>
                               <input
                                 type="number"
@@ -1364,9 +1463,9 @@ export default function BoundOrderConsole() {
                                     [activeOrder.id]: e.target.value,
                                   }))
                                 }
-                                className="w-full bg-transparent font-mono text-sm font-bold text-[#141413] outline-none"
+                                className="w-full bg-transparent font-mono text-sm font-bold text-[#121211] outline-none"
                               />
-                              <span className="font-mono text-xs font-semibold text-[#57554E]">
+                              <span className="font-mono text-xs font-semibold text-[#5C5952]">
                                 {unitLabel}
                               </span>
                             </div>
@@ -1375,9 +1474,9 @@ export default function BoundOrderConsole() {
                               type="button"
                               disabled={Boolean(activeBusy) || !roleActive}
                               onClick={() => void handleExecute(activeOrder)}
-                              className="rounded-xl bg-[#0D6E4F] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0A573E] disabled:opacity-40"
+                              className="rounded-full bg-[#0D6E4F] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#09553C] disabled:opacity-40"
                             >
-                              Execute Bounded Swap
+                              Execute Swap
                             </button>
 
                             {isHedera && (
@@ -1387,7 +1486,7 @@ export default function BoundOrderConsole() {
                                 onClick={() =>
                                   void handleExecute(activeOrder, 6, true)
                                 }
-                                className="rounded-xl border border-[#E9C478] bg-[#FFF9EB] px-4 py-2.5 text-xs font-semibold text-[#9A5B06] transition hover:bg-[#FEF3DC] disabled:opacity-40"
+                                className="rounded-full border border-[#E7C278] bg-[#FFF9EB] px-4 py-2.5 text-xs font-semibold text-[#9A5B06] transition hover:bg-[#FEF4DF] disabled:opacity-40"
                               >
                                 Schedule 6 HBAR
                               </button>
@@ -1395,15 +1494,14 @@ export default function BoundOrderConsole() {
                           </div>
 
                           {!roleActive && (
-                            <p className="mt-2.5 text-xs font-medium text-[#B42318]">
-                              Execution disabled because this order&apos;s ENSv2
-                              agent role is currently revoked. Switch to{" "}
+                            <p className="mt-3 text-xs font-medium text-[#B42318]">
+                              This order&apos;s ENSv2 agent role is revoked. Open{" "}
                               <button
                                 type="button"
                                 onClick={() => setDeskTab("guardrails")}
                                 className="underline"
                               >
-                                Test Security Guardrails
+                                Security Guardrails
                               </button>{" "}
                               to reactivate.
                             </p>
@@ -1411,31 +1509,32 @@ export default function BoundOrderConsole() {
                         </div>
                       </div>
                     ) : (
-                      /* GUARDRAILS TAB: Dedicated Live Security Proofs */
-                      <div className="flex flex-col gap-4">
-                        <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-5">
+                      /* Security Guardrails Tab */
+                      <div className="divide-y divide-[#121211]/8">
+                        <div className="pb-6">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] font-semibold uppercase text-[#B42318]">
-                              Security Proof 01 · Anti-Escalation
+                            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B42318]">
+                              Proof 01 · Anti-Escalation
                             </span>
-                            <span className="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-[#57554E] border border-[#E5E2DC]">
-                              Live Sepolia Tx
+                            <span className="font-mono text-[10px] text-[#78756C]">
+                              LIVE SEPOLIA REVERT
                             </span>
                           </div>
-                          <h4 className="mt-1.5 text-sm font-bold text-[#141413]">
-                            Simulate a Rogue AI Trying to Raise Your Spending Cap
+                          <h4 className="font-display mt-1.5 text-base font-bold text-[#121211]">
+                            Simulate a Rogue AI Trying to Raise{" "}
+                            <code className="font-mono text-sm">maxAmount</code>
                           </h4>
-                          <p className="mt-1 text-xs leading-relaxed text-[#57554E]">
-                            Even if the AI signer is compromised and broadcasts a
-                            real Sepolia transaction setting{" "}
-                            <code className="font-mono font-semibold text-[#141413]">
-                              maxAmount = 999999
+                          <p className="mt-1 text-xs leading-relaxed text-[#5C5952]">
+                            Broadcasts a real transaction from the Agent signer
+                            trying to overwrite{" "}
+                            <code className="font-mono font-semibold text-[#121211]">
+                              maxAmount → 999999
                             </code>{" "}
                             on{" "}
                             <code className="font-mono">
                               {activeOrder.ensSubname}
                             </code>
-                            , the ENSv2{" "}
+                            . The ENSv2{" "}
                             <code className="font-mono">
                               PermissionedResolver
                             </code>{" "}
@@ -1449,40 +1548,39 @@ export default function BoundOrderConsole() {
                             type="button"
                             disabled={Boolean(activeBusy)}
                             onClick={() => void handleProveRevert(activeOrder.id)}
-                            className="mt-4 rounded-xl border border-[#141413] bg-white px-4 py-2 text-xs font-semibold text-[#141413] transition hover:bg-[#141413] hover:text-white disabled:opacity-40"
+                            className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#121211] bg-white px-5 py-2.5 text-xs font-semibold text-[#121211] transition hover:bg-[#121211] hover:text-white disabled:opacity-40"
                           >
-                            Attempt Unauthorized Write → Watch On-Chain Revert
+                            <ShieldIcon className="h-3.5 w-3.5" />
+                            Run Rogue Write → Prove On-Chain Revert
                           </button>
                         </div>
 
-                        <div className="rounded-xl border border-[#F6C5C1] bg-[#FFFDFD] p-5">
+                        <div className="pt-6">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] font-semibold uppercase text-[#B42318]">
-                              Security Proof 02 · Isolated Kill Switch
+                            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B42318]">
+                              Proof 02 · Isolated Kill Switch
                             </span>
-                            <span className="rounded bg-[#FDECEB] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B42318]">
-                              Per-Subname Isolation
+                            <span className="font-mono text-[10px] text-[#0D6E4F]">
+                              SIBLING STAYS ACTIVE
                             </span>
                           </div>
-                          <h4 className="mt-1.5 text-sm font-bold text-[#141413]">
-                            Cancel Only{" "}
-                            <span className="font-mono">
+                          <h4 className="font-display mt-1.5 text-base font-bold text-[#121211]">
+                            Revoke Only{" "}
+                            <span className="font-mono text-sm">
                               {activeOrder.ensSubname}
                             </span>
                           </h4>
-                          <p className="mt-1 text-xs leading-relaxed text-[#57554E]">
-                            Revokes the agent&apos;s setter roles on this
-                            order&apos;s dedicated resolver and resets its venue
-                            spend allowance to{" "}
-                            <code className="font-mono">0</code>. Because each
-                            order owns its own proxy resolver, your sibling order
-                            ticket stays{" "}
+                          <p className="mt-1 text-xs leading-relaxed text-[#5C5952]">
+                            Revokes the agent&apos;s roles on this subname&apos;s
+                            isolated resolver and resets its venue spend cap to{" "}
+                            <code className="font-mono">0</code>. Watch the
+                            sibling ticket above remain{" "}
                             <strong className="text-[#0D6E4F]">
                               Authorized
-                            </strong>
-                            .
+                            </strong>{" "}
+                            because each order owns its own proxy resolver.
                           </p>
-                          <div className="mt-4 flex flex-wrap gap-2.5">
+                          <div className="mt-4">
                             {roleActive && activeOrder.status !== "cancelled" ? (
                               <button
                                 type="button"
@@ -1490,7 +1588,7 @@ export default function BoundOrderConsole() {
                                 onClick={() =>
                                   void handleCancelOrder(activeOrder.id)
                                 }
-                                className="rounded-xl bg-[#B42318] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#911D14] disabled:opacity-40"
+                                className="rounded-full bg-[#B42318] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#911D14] disabled:opacity-40"
                               >
                                 Cancel Order &amp; Revoke Isolated Access
                               </button>
@@ -1501,7 +1599,7 @@ export default function BoundOrderConsole() {
                                 onClick={() =>
                                   void handleReactivateOrder(activeOrder.id)
                                 }
-                                className="rounded-xl bg-[#0D6E4F] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0A573E] disabled:opacity-40"
+                                className="rounded-full bg-[#0D6E4F] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#09553C] disabled:opacity-40"
                               >
                                 Reactivate Order (Restore Roles &amp; Cap)
                               </button>
@@ -1517,74 +1615,78 @@ export default function BoundOrderConsole() {
           )}
         </section>
 
-        {/* Bottom Immutable Audit Ledger */}
+        {/* Bottom Editorial Swiss Audit Ledger */}
         {data && (
-          <section id="audit" className="mt-14 border-t border-[#E5E2DC] pt-10">
+          <section id="audit" className="mt-16 border-t border-[#121211]/10 pt-12">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-xl font-bold tracking-tight text-[#141413]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0D6E4F]">
+                  Hedera Consensus Service · Topic {data.hcsTopicId}
+                </p>
+                <h2 className="font-display mt-1 text-3xl font-bold tracking-[-0.025em] text-[#121211]">
                   Immutable Audit Ledger
                 </h2>
-                <p className="text-xs text-[#57554E]">
-                  Every AI check, scheduled approval, swap fill, attack revert,
-                  and cancellation is anchored live on Hedera Consensus Service
-                  (Topic{" "}
-                  <span className="font-mono font-semibold text-[#141413]">
-                    {data.hcsTopicId}
-                  </span>
-                  ).
-                </p>
               </div>
               <a
                 href={data.hashscanTopicUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs font-semibold text-[#0D6E4F] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D6E4F] hover:underline"
               >
-                Open Full Topic on HashScan ↗
+                Inspect Topic on HashScan
+                <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </a>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-2xl border border-[#E5E2DC] bg-white">
+            <div className="tactile-card mt-6 overflow-hidden rounded-[22px]">
+              <div className="hidden grid-cols-12 border-b border-[#121211]/8 bg-[#FAF9F5] px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#78756C] md:grid">
+                <div className="col-span-1">Seq</div>
+                <div className="col-span-2">Event</div>
+                <div className="col-span-3">Subname</div>
+                <div className="col-span-5">Summary</div>
+                <div className="col-span-1 text-right">Proof</div>
+              </div>
+
               {data.hcsMessages.length === 0 ? (
-                <div className="p-6 text-xs text-[#7A776E]">
+                <div className="p-6 text-xs text-[#78756C]">
                   No HCS messages indexed yet.
                 </div>
               ) : (
-                <div className="divide-y divide-[#EFECE6]">
+                <div className="divide-y divide-[#121211]/6">
                   {data.hcsMessages.map((msg) => {
                     const badge = humanHcsType(msg.parsed?.type);
                     return (
                       <div
                         key={msg.sequenceNumber}
-                        className="flex flex-col gap-2 px-5 py-3.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+                        className="grid grid-cols-1 items-center gap-2 px-5 py-3.5 text-xs transition hover:bg-[#FAF9F5] md:grid-cols-12"
                       >
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="font-mono text-[11px] font-semibold text-[#7A776E]">
-                            #{msg.sequenceNumber}
-                          </span>
+                        <div className="font-mono text-[11px] font-bold text-[#78756C] md:col-span-1">
+                          #{msg.sequenceNumber}
+                        </div>
+                        <div className="md:col-span-2">
                           <span
-                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.style}`}
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.style}`}
                           >
                             {badge.label}
                           </span>
-                          {msg.parsed?.ensSubname && (
-                            <span className="font-mono font-semibold text-[#141413]">
-                              {msg.parsed.ensSubname}
-                            </span>
-                          )}
-                          <span className="text-[#57554E]">
-                            {msg.parsed?.summary ?? msg.rawText.slice(0, 120)}
-                          </span>
                         </div>
-                        <a
-                          href={msg.hashscanUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="shrink-0 font-mono text-[11px] text-[#7A776E] hover:text-[#141413]"
-                        >
-                          HashScan ↗
-                        </a>
+                        <div className="truncate font-mono text-[11px] font-semibold text-[#121211] md:col-span-3">
+                          {msg.parsed?.ensSubname ?? data.parentName}
+                        </div>
+                        <div className="text-[#57544C] md:col-span-5">
+                          {msg.parsed?.summary ?? msg.rawText.slice(0, 120)}
+                        </div>
+                        <div className="md:col-span-1 md:text-right">
+                          <a
+                            href={msg.hashscanUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 font-mono text-[11px] font-semibold text-[#5C5952] hover:text-[#121211]"
+                          >
+                            HashScan
+                            <ArrowUpRightIcon className="h-3 w-3" />
+                          </a>
+                        </div>
                       </div>
                     );
                   })}

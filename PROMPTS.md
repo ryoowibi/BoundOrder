@@ -57,3 +57,10 @@ In accordance with ETHGlobal Agentic Markets AI tooling guidelines, this file do
   1. Add `export const maxDuration = 60` across all 8 Next.js API routes (`src/app/api/orders/**`) so live Sepolia/Hedera confirmations do not hit Vercel Hobby's 10s default timeout.
   2. Replace the generic dark debug UI with a crisp light editorial fintech layout (`Plus Jakarta Sans` + `JetBrains Mono`, warm alabaster `#F7F6F2` canvas, 3-second plain-English hero + 3-step visual flow, dual live ENSv2 Order Passport switcher, focused single-order workspace separating `Market & Execution` from `Test Security Guardrails`, and human-readable Hedera HCS audit ledger).
 - **Verification:** `npm run typecheck`, `npm run build`, live production HTTP check (`GET /` HTTP 200, `GET /api/orders` live ENSv2 + HCS).
+
+### Milestone 8 — High-Craft Visual Upgrade (Fontshare + SVG Grain/Mesh + 3D Subname Vault Artifact)
+- **Goal:**
+  1. Replace default Google Fonts with commercial-free **Fontshare** editorial pairing (`Cabinet Grotesk` display + `Satoshi` sans + `JetBrains Mono`).
+  2. Add `src/components/BoundOrderVisuals.tsx`: genuine SVG `feTurbulence` paper grain overlay + soft radial light washes + fading architectural grid (`fffuel.co`-inspired), bespoke custom SVG icons (zero emojis), and a 3D-perspective interactive **Subname Vault Artifact** displaying live ENSv2 parent→subname circuit status in the asymmetric hero.
+  3. Refine workspace hierarchy with tactile ceramic card surfaces, animated spend-cap gauge bar, hairline Swiss tables, and micro-motion transitions.
+- **Verification:** `npm run typecheck`, `npm run build`, live production HTTP smoke test (`GET /` HTTP 200, `GET /api/orders` `ok: true`).

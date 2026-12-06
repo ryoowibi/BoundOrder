@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -15,7 +9,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BoundOrder — Give an AI Agent a Trade Order, Never Your Wallet",
+  title: "BoundOrder — Trade Orders for AI Agents, Never Your Wallet",
   description:
     "Conditional DeFi orders locked to isolated ENSv2 subnames, evaluated with live 3-signal AI + Hedera HCS audit logs, and executed with strict caps on SaucerSwap & Uniswap.",
 };
@@ -26,8 +20,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body className="min-h-screen bg-[#F7F6F2] text-[#141413] antialiased selection:bg-[#141413] selection:text-[#F7F6F2]">
+    <html lang="en" className={mono.variable}>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap"
+        />
+      </head>
+      <body className="min-h-screen bg-[#F4F2EC] text-[#121211] antialiased selection:bg-[#121211] selection:text-[#F4F2EC]">
         {children}
       </body>
     </html>
